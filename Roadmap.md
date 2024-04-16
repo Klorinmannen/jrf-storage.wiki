@@ -9,3 +9,9 @@
 * Joins
 * Transactions
 * Variable/Custom return objects
+
+### SQLite
+* To be implemented
+
+### JSON
+* To be implemented 
