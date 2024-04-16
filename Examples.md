@@ -1,1 +1,48 @@
 # Examples
+
+### Procedures for adding, finding, modifying and removing a record
+````
+use Projom\Storage\Database\Engine;
+use Projom\Storage\DB;
+Use Projom\Storage\Query\Operators;
+
+Engine::loadDriver([
+	'driver' => 'mysql',
+	'host' => 'localhost',
+	'port' => '3306',
+	'dbname' => 'dbname',
+	'username' => 'username',
+	'password' => 'password'
+]);
+
+// Jane creates an account
+$userID = DB::query('User')->add(['Username' => 'Jane.doe@example.com',
+                                  'Firstname' => 'Jane', 
+                                  'Lastname' => 'Doe']);
+
+// Find Janes account
+$records = DB::query('User')
+             ->filterOn(Operators::EQ, [ 'UserID' => $userID ])
+             ->get(['UserID', 'Username']);
+var_dump($records);
+
+// John hacks Janes account
+$affectedRows = DB::query('User')
+                  ->filterOn(Operators::EQ, ['UserID' => '$userID'])
+                  ->modify(['Firstname' => 'John', 'Password' => 'password']);
+
+// Remove Janes account because John hacked it
+$affectedRows = DB::query('User')->filterOn(Operators::EQ, [ 'UserID' => $userID ])->remove();
+````
+### Stacking filters
+````
+// Update Users to be inactive and deleted.
+// Where Username is not null, Name is not admin or system, Active is not 0 and Deleted is 0.
+$affectedRows = DB::query('User')
+                  ->filterOn(Operators::NOT_NULL, [ 'Username' => null ])
+                  ->filterOn(Operators::NOT_IN, [ 'Name' => [ 'admin', 'system' ] ])
+                  ->filterOn(Operators::NE, [ 'Active' => 0 ])
+                  ->filterOn(Operators::EQ, [ 'Deleted' => 0 ])
+                  ->modify([ 'Deleted' => -1, 
+                             'Active' => 0 ]);
+````
