@@ -1,6 +1,6 @@
 # Examples
 
-### Procedures for adding, finding, modifying and removing a record
+### Query procedures
 ````
 use Projom\Storage\Database\Engine;
 use Projom\Storage\DB;
