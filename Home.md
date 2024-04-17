@@ -8,7 +8,7 @@ Engine::loadDriver($config);
 DB::query($collection)->add($fields);
 DB::query($collection)->filterOn($operator, $filters)->get($fields);
 DB::query($collection)->filterOn($operator, $filters)->modify($fields);
-DB::query($collection)->filterOn($operator, $filters)->remove($fields);
+DB::query($collection)->filterOn($operator, $filters)->remove();
 ````
 For more information on how to use the DB interface go to the [examples](https://github.com/Klorinmannen/projom-storage/wiki/Examples) page.
 
