@@ -1,3 +1,4 @@
+# The projom-storage module
 ## Synopsis
 ````
 use Projom\Storage\Database\Engine;
@@ -36,8 +37,7 @@ use Projom\Storage\Database;
 
 Database::create($driver);
 ````
-## Future work and wanted features
-
+## Future work
 ### MySQL/MariaDB
 * Sorting records
 * Limit
