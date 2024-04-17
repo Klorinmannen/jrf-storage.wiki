@@ -56,12 +56,21 @@ $records = DB::query('User')
                        'Active' => 0 ]);
 
 ````
-### Adding multiple records
+### Multiple records
 ````
+
 $users = [
     [ 'Username' => 'john.doe@example.com', 'Password' => 1234 ],
     [ 'Username' => 'jane.doe@example.com', 'Password' => 1234 ]
 ];
+
+$userIDs = [];
 foreach ($users as $user)
-    $userID = DB::query('User')->add($user);
+    $userIDs[] = DB::query('User')->add($user);
+
+DB::query('User')->filterOn(Operators::IN, [ 'UserID' => $userIDs ])->get('*');
+
+DB::query('User')->filterOn(Operators::IN, [ 'UserID' => $userIDs ])->modify([ 'Active' => -1 ]);
+
+DB::query('User')->filterOn(Operators::IN [ 'UserID' => $userIDs ])->remove();
 ````
