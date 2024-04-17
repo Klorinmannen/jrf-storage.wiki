@@ -88,6 +88,8 @@ DB::query('User')->fetch('Firstname', [ 'Jane', 'John' ], Operators::IN);
 ````
 ### Your own sql
 ````
+use Projom\Storage\DB;
+
 $params = [ 'user_id' => 1 ];
 
 $sql = 'SELECT User.Username, UserAccess.Role';
