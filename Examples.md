@@ -36,6 +36,7 @@ $affectedRows = DB::query('User')->filterOn(Operators::EQ, [ 'UserID' => $userID
 ### Stacking filters
 ````
 use Projom\Storage\DB;
+Use Projom\Storage\Query\Operators;
 use Projom\Storage\Database\Query\LogicalOperators;
 
 // Update Users to be inactive and deleted
@@ -58,6 +59,8 @@ $records = DB::query('User')
 ````
 ### Multiple records
 ````
+use Projom\Storage\DB;
+Use Projom\Storage\Query\Operators;
 
 $users = [
     [ 'Username' => 'john.doe@example.com', 'Password' => 1234 ],
