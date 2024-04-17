@@ -24,7 +24,6 @@ $userID = DB::query('User')->add(['Username' => 'Jane.doe@example.com',
 $records = DB::query('User')
              ->filterOn(Operators::EQ, [ 'UserID' => $userID ])
              ->get(['UserID', 'Username']);
-var_dump($records);
 
 // John hacks Janes account
 $affectedRows = DB::query('User')
@@ -36,6 +35,9 @@ $affectedRows = DB::query('User')->filterOn(Operators::EQ, [ 'UserID' => $userID
 ````
 ### Stacking filters
 ````
+use Projom\Storage\DB;
+use Projom\Storage\Database\Query\LogicalOperators;
+
 // Update Users to be inactive and deleted
 // Where Username is not null, Name is not admin or system, Active is not 0 and Deleted is 0
 $affectedRows = DB::query('User')
@@ -45,8 +47,15 @@ $affectedRows = DB::query('User')
                   ->filterOn(Operators::EQ, [ 'Deleted' => 0 ])
                   ->modify([ 'Deleted' => -1, 
                              'Active' => 0 ]);
-````
 
+// Find all inactive or deleted users
+$records = DB::query('User')
+              ->filterOn(Operators::EQ, [ 'Active' => 0 ])
+              ->filterOn(Operators::EQ, [ 'Deleted' => 0 ], LogicalOperators::OR)
+               ->get([ 'Deleted' => -1, 
+                       'Active' => 0 ]);
+
+````
 ### Adding multiple records
 ````
 $users = [
