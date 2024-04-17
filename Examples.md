@@ -36,8 +36,8 @@ $affectedRows = DB::query('User')->filterOn(Operators::EQ, [ 'UserID' => $userID
 ````
 ### Stacking filters
 ````
-// Update Users to be inactive and deleted.
-// Where Username is not null, Name is not admin or system, Active is not 0 and Deleted is 0.
+// Update Users to be inactive and deleted
+// Where Username is not null, Name is not admin or system, Active is not 0 and Deleted is 0
 $affectedRows = DB::query('User')
                   ->filterOn(Operators::NOT_NULL, [ 'Username' => null ])
                   ->filterOn(Operators::NOT_IN, [ 'Name' => [ 'admin', 'system' ] ])
