@@ -1,10 +1,8 @@
 # Examples
 
-### Query procedures
+### Load a driver
 ````
 use Projom\Storage\Database\Engine;
-use Projom\Storage\DB;
-Use Projom\Storage\Query\Operators;
 
 Engine::loadDriver([
 	'driver' => 'mysql',
@@ -14,6 +12,12 @@ Engine::loadDriver([
 	'username' => 'username',
 	'password' => 'password'
 ]);
+````
+
+### Query procedures
+````
+use Projom\Storage\DB;
+Use Projom\Storage\Query\Operators;
 
 // Jane creates an account
 $userID = DB::query('User')->add([ 'Username' => 'Jane.doe@example.com',
@@ -98,7 +102,9 @@ $sql .= ' INNER JOIN UserAccess ON User.UserID = UserAccess.UserID';
 $sql .= ' WHERE User.UserID = :user_id';
 
 $records = DB::sql($sql, $params);
-//----
+````
+````
+use Projom\Storage\DB;
 
 $sql = 'SELECT *';
 $sql .= ' FROM User';
