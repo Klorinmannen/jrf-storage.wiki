@@ -1,4 +1,16 @@
-# Synopsis
+## Synopsis
+````
+use Projom\Storage\Database\Engine;
+use Projom\Storage\DB;
+
+Engine::loadDriver($config);
+
+DB::query($collection)->add($fields);
+DB::query($collection)->filterOn($operator, $filters)->get($fields);
+DB::query($collection)->filterOn($operator, $filters)->modify($fields);
+DB::query($collection)->filterOn($operator, $filters)->remove($fields);
+````
+For more information on how to use the DB interface go to the [examples](https://github.com/Klorinmannen/projom-storage/wiki/Examples) page.
 
 ## Description 
 The projom-storage module provides a set of methods and conventions to query a data store with an easy to understand and easy to use interface.
@@ -14,20 +26,6 @@ Each driver has its own connection to the data store to execute queries on it. T
 Quries are built with a query builder, utilizing the driver currently used by the engine. The goal of the query builder is to be generalized so it can be used for multiple different data stores. 
 
 The module aims to be lightweight without any third party dependencys.
-
-## Outline usage
-````
-use Projom\Storage\Database\Engine;
-use Projom\Storage\DB;
-
-Engine::loadDriver($config);
-
-DB::query($collection)->add($fields);
-DB::query($collection)->filterOn($operator, $filters)->get($fields);
-DB::query($collection)->filterOn($operator, $filters)->modify($fields);
-DB::query($collection)->filterOn($operator, $filters)->remove($fields);
-````
-For more information on how to use the DB interface go to the [examples](https://github.com/Klorinmannen/projom-storage/wiki/Examples) page.
 
 ## Notations
 The module uses ::create factory method on objects instead of calling new directly.
