@@ -46,3 +46,13 @@ $affectedRows = DB::query('User')
                   ->modify([ 'Deleted' => -1, 
                              'Active' => 0 ]);
 ````
+
+### Adding multiple records
+````
+$users = [
+    [ 'Username' => 'john.doe@example.com', 'Password' => 1234 ],
+    [ 'Username' => 'jane.doe@example.com', 'Password' => 1234 ]
+];
+foreach ($users as $user)
+    $userID = DB::query('User')->add($user);
+````
