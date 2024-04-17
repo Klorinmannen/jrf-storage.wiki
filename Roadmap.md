@@ -9,6 +9,7 @@
 * Joins
 * Transactions
 * Variable/Custom return objects
+* Set meta fields defaults depending on operations
 
 ### SQLite
 * To be implemented
