@@ -18,8 +18,6 @@ For more information on how to use the DB interface go to the [examples](https:/
 ## Description 
 The projom-storage module provides a set of methods and conventions to query a data store with an easy to understand and easy to use interface.
 
-The code of this module aims to be easy read and follow with few abstractions and easy to understand conventions.
-
 The module uses an engine, the engine is responsible for loading drivers and calling the driver in use for actuall execution of the query. The drivers contains implementations for executing various queries. 
 
 The engine can have more than one driver set at a time and can be changed during execution.
