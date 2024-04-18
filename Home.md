@@ -1,4 +1,4 @@
-# The projom-storage module
+# The projom storage module
 ## Synopsis
 ````
 use Projom\Storage\Database\Engine;
@@ -16,7 +16,7 @@ DB::sql($sql, $params);
 For more information on how to use the DB interface go to the [examples](https://github.com/Klorinmannen/projom-storage/wiki/Examples) page.
 
 ## Description 
-The projom-storage module provides a set of methods and conventions to query a data store with an easy to understand and easy to use interface.
+The projom storage module provides a set of methods and conventions to query a data store with an easy to understand and easy to use interface.
 
 The module uses an engine, the engine is responsible for loading drivers and calling the driver in use for actuall execution of the query. The drivers contains implementations for executing various queries. 
 
