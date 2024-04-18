@@ -10,6 +10,8 @@ DB::query($collection)->add($fields);
 DB::query($collection)->filterOn($operator, $filters)->get($fields);
 DB::query($collection)->filterOn($operator, $filters)->modify($fields);
 DB::query($collection)->filterOn($operator, $filters)->remove();
+DB::query($collection)->fetch($field, $value, $operator);
+DB::sql($sql, $params);
 ````
 For more information on how to use the DB interface go to the [examples](https://github.com/Klorinmannen/projom-storage/wiki/Examples) page.
 
