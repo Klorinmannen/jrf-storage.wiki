@@ -59,37 +59,4 @@ Need help? Start a discussion.<br>
 Want a change? Start a discussion and create a issue.<br>
 See something not working as it should? createt a issue.
 
-## Storage
-#### Projom\Storage\Database;
-#### Projom\Storage\DB;
 
-## Database
-#### Projom\Storage\Database\DriverInterface;
-#### Projom\Storage\Database\Drivers;
-#### Projom\Storage\Database\Engine;
-#### Projom\Storage\Database\Query;
-#### Projom\Storage\Database\SourceInterface;
-
-## Driver
-#### Projom\Storage\Database\Driver\MySQL;
-#### Projom\Storage\Database\Driver\MySQL\Column;
-#### Projom\Storage\Database\Driver\MySQL\Filter;
-#### Projom\Storage\Database\Driver\MySQL\Set;
-#### Projom\Storage\Database\Driver\MySQL\Statement;
-#### Projom\Storage\Database\Driver\MySQL\Table;
-#### Projom\Storage\Database\Driver\MySQL\Util;
-
-## Query
-#### Projom\Storage\Database\Query\AccessorInterface;
-#### Projom\Storage\Database\Query\Collection;
-#### Projom\Storage\Database\Query\Field;
-#### Projom\Storage\Database\Query\Filter;
-#### Projom\Storage\Database\Query\LogicalOperators;
-#### Projom\Storage\Database\Query\Operators;
-#### Projom\Storage\Database\Query\Util;
-#### Projom\Storage\Database\Query\Value;
-
-## Source
-#### Projom\Storage\Database\Source\DNS;
-#### Projom\Storage\Database\Source\Factory;
-#### Projom\Storage\Database\Source\PDOSource;
