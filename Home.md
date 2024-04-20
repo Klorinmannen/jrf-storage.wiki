@@ -57,6 +57,6 @@ Database::create($driver);
 ## Need help?
 Need help? Start a discussion.<br>
 Want a change? Start a discussion and create a issue.<br>
-See something not working as it should? createt a issue.
+See something not working as it should? create a issue.
 
 
