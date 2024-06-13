@@ -38,7 +38,7 @@ use Projom\Storage\Database;
 Database::create($driver);
 ````
 ## Future work
-### MySQL/MariaDB
+### MariaDB (MySQL)
 * Sorting records
 * Limit
 * Grouping
