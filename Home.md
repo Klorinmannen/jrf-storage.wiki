@@ -1,7 +1,6 @@
 # The projom storage module
 ## Synopsis
 ````
-use Projom\Storage\Database\Engine;
 use Projom\Storage\DB;
 
 DB::query($collection)->add($fields);
