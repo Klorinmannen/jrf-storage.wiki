@@ -4,8 +4,6 @@
 use Projom\Storage\Database\Engine;
 use Projom\Storage\DB;
 
-Engine::loadDriver($config);
-
 DB::query($collection)->add($fields);
 DB::query($collection)->filterOn($operator, $filters)->get($fields);
 DB::query($collection)->filterOn($operator, $filters)->modify($fields);
