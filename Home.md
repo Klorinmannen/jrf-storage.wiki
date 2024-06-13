@@ -13,7 +13,7 @@ DB::query($collection)->filterOn($operator, $filters)->remove();
 DB::query($collection)->fetch($field, $value, $operator);
 DB::sql($sql, $params);
 ````
-[Examples](https://github.com/Klorinmannen/projom-storage/wiki/Examples) page.
+Usage [examples](https://github.com/Klorinmannen/projom-storage/wiki/Examples).
 
 ## Description 
 The projom storage module provides a set of methods and conventions to query a data store with an easy to understand and easy to use interface.
