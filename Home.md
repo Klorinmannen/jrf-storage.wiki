@@ -26,6 +26,7 @@ The module aims to be easy to use, simple and lightweight.
 
 ## Notations
 The module uses ::create factory method on objects instead of calling new directly.
+
 For database access a PDO is used.
 
 ## Future work
