@@ -16,27 +16,18 @@ DB::sql($sql, $params);
 Usage [examples](https://github.com/Klorinmannen/projom-storage/wiki/Examples).
 
 ## Description 
-The projom storage module provides a set of methods and conventions to query a data store with an easy to understand and easy to use interface.
+The projom storage module provides a set of methods and conventions to query a data store with a simple and easy to use interface.
 
-The module uses an engine, the engine is responsible for loading drivers and calling the driver in use for actuall execution of the query. The drivers contains implementations for executing various queries. 
+The module uses an engine, the engine is responsible calling the driver in use for actuall execution of the query. The drivers contains implementations for executing various queries. The engine can have more than one driver set at a time.
 
-The engine can have more than one driver set at a time and can be changed during execution.
+Quries are built with a query builder, utilizing the driver currently used by the engine.
 
-Each driver has its own connection to the data store to execute queries on it. The connection for databases are made through a PDO object. The PDO is owned by the driver.
-
-Quries are built with a query builder, utilizing the driver currently used by the engine. The goal of the query builder is to be generalized so it can be used for multiple different data stores. 
-
-The module aims to be lightweight without any third party dependencys.
+The module aims to be easy to use, simple and lightweight.
 
 ## Notations
 The module uses ::create factory method on objects instead of calling new directly.
+For database access a PDO is used.
 
-Example
-````
-use Projom\Storage\Database;
-
-Database::create($driver);
-````
 ## Future work
 ### MariaDB (MySQL)
 * Sorting records
