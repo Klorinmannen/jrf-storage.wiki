@@ -41,7 +41,6 @@ For database access a PDO is used.
 
 ## Future work
 ### MySQL/MariaDB
-* Sorting records
 * Grouping
 * Nested filters
 * Joins
