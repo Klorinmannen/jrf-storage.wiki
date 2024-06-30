@@ -16,7 +16,7 @@ Engine::loadDriver([
 ]);
 ````
 
-#### Or use the bootstrap file
+#### Using the bootstrap file
 
 This file can be edited at your own will to "start" the module, loading drivers with their configuration.
 ````
