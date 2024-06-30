@@ -49,6 +49,7 @@ For database access a PDO is used.
 * Variable/Custom return objects
 * Set meta fields defaults depending on operations
 * Schema query
+* Query multiple
 
 ### SQLite
 * To be implemented
