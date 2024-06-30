@@ -1,8 +1,10 @@
 # Examples
 
-### Load a driver
+### Start the engine and load a driver
 ````
 use Projom\Storage\Database\Engine;
+
+Engine::start();
 
 Engine::loadDriver([
 	'driver' => 'mysql',
@@ -14,10 +16,26 @@ Engine::loadDriver([
 ]);
 ````
 
+#### Or use the bootstrap file
+
+This file can be edited at your own will to "start" the module, loading drivers with their configuration.
+````
+use Projom\Storage\Boostrap;
+
+Boostrap::start();
+````
+
+### Reseting the engine
+````
+use Projom\Storage\Database\Engine;
+
+Engine::clear();
+````
+
 ### Query procedures
 ````
 use Projom\Storage\DB;
-Use Projom\Storage\Query\Operators;
+Use Projom\Storage\Query\Operator;
 
 // Jane creates an account
 $userID = DB::query('User')->add([ 'Username' => 'Jane.doe@example.com',
@@ -26,37 +44,37 @@ $userID = DB::query('User')->add([ 'Username' => 'Jane.doe@example.com',
 
 // Find Janes account
 $records = DB::query('User')
-             ->filterOn(Operators::EQ, [ 'UserID' => $userID ])
+             ->filterOn(Operator::EQ, [ 'UserID' => $userID ])
              ->get([ 'UserID', 'Username' ]);
 
 // John hacks Janes account
 $affectedRows = DB::query('User')
-                  ->filterOn(Operators::EQ, [ 'UserID' => '$userID' ])
+                  ->filterOn(Operator::EQ, [ 'UserID' => '$userID' ])
                   ->modify([ 'Firstname' => 'John', 'Password' => 'password' ]);
 
 // Remove Janes account because John hacked it
-$affectedRows = DB::query('User')->filterOn(Operators::EQ, [ 'UserID' => $userID ])->remove();
+$affectedRows = DB::query('User')->filterOn(Operator::EQ, [ 'UserID' => $userID ])->remove();
 ````
 ### Stacking filters
 ````
 use Projom\Storage\DB;
-Use Projom\Storage\Query\Operators;
-use Projom\Storage\Database\Query\LogicalOperators;
+Use Projom\Storage\Query\Operator;
+use Projom\Storage\Database\Query\LogicalOperator;
 
 // Update Users to be inactive and deleted
 // Where Username is not null, Name is not admin or system, Active is not 0 and Deleted is 0
 $affectedRows = DB::query('User')
-                  ->filterOn(Operators::NOT_NULL, [ 'Username' => null ])
-                  ->filterOn(Operators::NOT_IN, [ 'Name' => [ 'admin', 'system' ] ])
-                  ->filterOn(Operators::NE, [ 'Active' => 0 ])
-                  ->filterOn(Operators::EQ, [ 'Deleted' => 0 ])
+                  ->filterOn(Operator::NOT_NULL, [ 'Username' => null ])
+                  ->filterOn(Operator::NOT_IN, [ 'Name' => [ 'admin', 'system' ] ])
+                  ->filterOn(Operator::NE, [ 'Active' => 0 ])
+                  ->filterOn(Operator::EQ, [ 'Deleted' => 0 ])
                   ->modify([ 'Deleted' => -1, 
                              'Active' => 0 ]);
 
 // Find all inactive or deleted users
 $records = DB::query('User')
-              ->filterOn(Operators::EQ, [ 'Active' => 0 ])
-              ->filterOn(Operators::EQ, [ 'Deleted' => 0 ], LogicalOperators::OR)
+              ->filterOn(Operator::EQ, [ 'Active' => 0 ])
+              ->filterOn(Operator::EQ, [ 'Deleted' => 0 ], LogicalOperator::OR)
                ->get([ 'Deleted' => -1, 
                        'Active' => 0 ]);
 
@@ -64,7 +82,7 @@ $records = DB::query('User')
 ### Multiple records
 ````
 use Projom\Storage\DB;
-Use Projom\Storage\Query\Operators;
+Use Projom\Storage\Query\Operator;
 
 $users = [
     [ 'Username' => 'john.doe@example.com', 'Password' => 1234 ],
@@ -75,20 +93,20 @@ $userIDs = [];
 foreach ($users as $user)
     $userIDs[] = DB::query('User')->add($user);
 
-DB::query('User')->filterOn(Operators::IN, [ 'UserID' => $userIDs ])->get('*');
+DB::query('User')->filterOn(Operator::IN, [ 'UserID' => $userIDs ])->get('*');
 
-DB::query('User')->filterOn(Operators::IN, [ 'UserID' => $userIDs ])->modify([ 'Active' => -1 ]);
+DB::query('User')->filterOn(Operator::IN, [ 'UserID' => $userIDs ])->modify([ 'Active' => -1 ]);
 
-DB::query('User')->filterOn(Operators::IN [ 'UserID' => $userIDs ])->remove();
+DB::query('User')->filterOn(Operator::IN [ 'UserID' => $userIDs ])->remove();
 ````
 ### Fetch
 ````
 use Projom\Storage\DB;
-Use Projom\Storage\Query\Operators;
+Use Projom\Storage\Query\Operator;
 
 DB::query('User')->fetch('Username', 'John.doe@example.com');
 
-DB::query('User')->fetch('Firstname', [ 'Jane', 'John' ], Operators::IN);
+DB::query('User')->fetch('Firstname', [ 'Jane', 'John' ], Operator::IN);
 ````
 ### Your own sql
 ````
