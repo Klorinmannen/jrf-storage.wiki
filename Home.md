@@ -1,7 +1,22 @@
 # The projom storage module
 ## Synopsis
 ````
+use Projom\Storage\Database\Engine;
 use Projom\Storage\DB;
+
+Engine::start();
+
+$config = [ 
+   'driver' => 'mysql',
+   'database' => 'my-site-db'
+   'host' => 'localhost',
+   'port' => '3306',
+   'username' => 'root',
+   'password' => 'root',
+   ...
+];
+
+Engine::loadDriver($config);
 
 DB::query($collection)->add($fields);
 DB::query($collection)->filterOn($operator, $filters)->get($fields);
@@ -13,13 +28,11 @@ DB::sql($sql, $params);
 Usage [examples](https://github.com/Klorinmannen/projom-storage/wiki/Examples).
 
 ## Description 
-The projom storage module provides a set of methods and conventions to query a data store with a simple and easy to use interface.
+The projom storage module provides a query builder with a set of methods to query a data store with the goal to provide a simple and easy-to-use interface.
 
-The module uses an engine, the engine is responsible calling the driver in use for actuall execution of the query. The drivers contains implementations for executing various queries. The engine can have more than one driver set at a time.
+The module uses an engine which loads drivers, the drivers are in turn responsible for the execution of each query made.
 
-Quries are built with a query builder, utilizing the driver currently used by the engine.
-
-The module aims to be easy to use, simple and lightweight.
+When a query is inititated the query builder is created with the driver currently in use by the engine.
 
 ## Notations
 The module uses ::create factory method on objects instead of calling new directly.
@@ -27,15 +40,15 @@ The module uses ::create factory method on objects instead of calling new direct
 For database access a PDO is used.
 
 ## Future work
-### MariaDB (MySQL)
+### MySQL/MariaDB
 * Sorting records
-* Limit
 * Grouping
 * Nested filters
 * Joins
 * Transactions
 * Variable/Custom return objects
 * Set meta fields defaults depending on operations
+* Schema query
 
 ### SQLite
 * To be implemented
