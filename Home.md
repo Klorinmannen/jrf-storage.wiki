@@ -41,9 +41,6 @@ For database access a PDO is used.
 
 ## Future work
 ### MySQL/MariaDB
-* Grouping
-* Nested filters
-* Joins
 * Transactions
 * Variable/Custom return objects
 * Set meta fields defaults depending on operations
