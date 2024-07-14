@@ -66,8 +66,8 @@ use Projom\Storage\Database\Query\LogicalOperator;
 $affectedRows = DB::query('User')
                   ->filterOn([ 'Username' => null ], Operator::NOT_NULL)
                   ->filterOn([ 'Name' => [ 'admin', 'system' ] ], Operator::NOT_IN)
-                  ->filterOn([ 'Active' => 0 ], Operator::NOT_IN)
-                  ->filterOn([ 'Deleted' => 0 ], Operator::NOT_IN)
+                  ->filterOn([ 'Active' => 0 ], Operator::NE)
+                  ->filterOn([ 'Deleted' => 0 ], Operator::EQ)
                   ->modify([ 'Deleted' => -1, 
                              'Active' => 0 ]);
 
