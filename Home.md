@@ -18,10 +18,10 @@ $config = [
 
 Engine::loadDriver($config);
 
-DB::query($collection)->add($fields);
-DB::query($collection)->filterOn($operator, $filters)->get($fields);
-DB::query($collection)->filterOn($operator, $filters)->modify($fields);
-DB::query($collection)->filterOn($operator, $filters)->remove();
+DB::query($collection)->insert($fields);
+DB::query($collection)->filterOn(...)->select($fields);
+DB::query($collection)->filterOn(...)->update($fields);
+DB::query($collection)->filterOn(...)->delete();
 DB::query($collection)->fetch($field, $value, $operator);
 DB::sql($sql, $params);
 ````
