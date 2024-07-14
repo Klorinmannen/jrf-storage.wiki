@@ -44,16 +44,16 @@ $userID = DB::query('User')->add([ 'Username' => 'Jane.doe@example.com',
 
 // Find Janes account
 $records = DB::query('User')
-             ->filterOn(Operator::EQ, [ 'UserID' => $userID ])
+             ->filterOn([ 'UserID' => $userID ])
              ->get([ 'UserID', 'Username' ]);
 
 // John hacks Janes account
 $affectedRows = DB::query('User')
-                  ->filterOn(Operator::EQ, [ 'UserID' => '$userID' ])
+                  ->filterOn([ 'UserID' => '$userID' ])
                   ->modify([ 'Firstname' => 'John', 'Password' => 'password' ]);
 
 // Remove Janes account because John hacked it
-$affectedRows = DB::query('User')->filterOn(Operator::EQ, [ 'UserID' => $userID ])->remove();
+$affectedRows = DB::query('User')->filterOn([ 'UserID' => $userID ])->remove();
 ````
 ### Stacking filters
 ````
@@ -64,17 +64,17 @@ use Projom\Storage\Database\Query\LogicalOperator;
 // Update Users to be inactive and deleted
 // Where Username is not null, Name is not admin or system, Active is not 0 and Deleted is 0
 $affectedRows = DB::query('User')
-                  ->filterOn(Operator::NOT_NULL, [ 'Username' => null ])
-                  ->filterOn(Operator::NOT_IN, [ 'Name' => [ 'admin', 'system' ] ])
-                  ->filterOn(Operator::NE, [ 'Active' => 0 ])
-                  ->filterOn(Operator::EQ, [ 'Deleted' => 0 ])
+                  ->filterOn([ 'Username' => null ], Operator::NOT_NULL)
+                  ->filterOn([ 'Name' => [ 'admin', 'system' ] ], Operator::NOT_IN)
+                  ->filterOn([ 'Active' => 0 ], Operator::NOT_IN)
+                  ->filterOn([ 'Deleted' => 0 ], Operator::NOT_IN)
                   ->modify([ 'Deleted' => -1, 
                              'Active' => 0 ]);
 
 // Find all inactive or deleted users
 $records = DB::query('User')
-              ->filterOn(Operator::EQ, [ 'Active' => 0 ])
-              ->filterOn(Operator::EQ, [ 'Deleted' => 0 ], LogicalOperator::OR)
+              ->filterOn([ 'Active' => 0 ])
+              ->filterOn([ 'Deleted' => 0 ], logicalOperator: LogicalOperator::OR)
                ->get([ 'Deleted' => -1, 
                        'Active' => 0 ]);
 
@@ -93,11 +93,11 @@ $userIDs = [];
 foreach ($users as $user)
     $userIDs[] = DB::query('User')->add($user);
 
-DB::query('User')->filterOn(Operator::IN, [ 'UserID' => $userIDs ])->get('*');
+DB::query('User')->filterOn([ 'UserID' => $userIDs ], Operator::IN)->get('*');
 
-DB::query('User')->filterOn(Operator::IN, [ 'UserID' => $userIDs ])->modify([ 'Active' => -1 ]);
+DB::query('User')->filterOn([ 'UserID' => $userIDs ], Operator::IN)->modify([ 'Active' => -1 ]);
 
-DB::query('User')->filterOn(Operator::IN [ 'UserID' => $userIDs ])->remove();
+DB::query('User')->filterOn([ 'UserID' => $userIDs ], Operator::IN)->remove();
 ````
 ### Fetch
 ````
