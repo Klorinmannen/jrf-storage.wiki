@@ -75,8 +75,7 @@ $affectedRows = DB::query('User')
 $records = DB::query('User')
               ->filterOn([ 'Active' => 0 ])
               ->filterOn([ 'Deleted' => 0 ], logicalOperator: LogicalOperator::OR)
-               ->get([ 'Deleted' => -1, 
-                       'Active' => 0 ]);
+               ->get('*');
 
 ````
 ### Multiple records
@@ -107,6 +106,17 @@ Use Projom\Storage\Query\Operator;
 DB::query('User')->fetch('Username', 'John.doe@example.com');
 
 DB::query('User')->fetch('Firstname', [ 'Jane', 'John' ], Operator::IN);
+````
+### Aggregate functions
+````
+use Projom\Storage\DB;
+
+DB::query('User')->select('COUNT(*)');
+
+DB::query('User')->select('Username', 'MAX(UserID)');
+
+DB::query('User')->select(['UserID', 'MIN(CreatedAt)']);
+
 ````
 ### Your own sql
 ````
