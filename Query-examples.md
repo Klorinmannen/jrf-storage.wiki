@@ -40,8 +40,8 @@ $affectedRows = DB::query('User')
 
 // Find all inactive or deleted users
 $records = DB::query('User')
-              ->filterOn([ 'Active' => 0 ])
-              ->filterOn([ 'Deleted' => 0 ], logicalOperator: LogicalOperator::OR)
+              ->filterOn([ 'Active' => 0 ], logicalOperator: LogicalOperator::OR)
+              ->filterOn([ 'Deleted' => 0 ])
                ->get('*');
 
 ````
