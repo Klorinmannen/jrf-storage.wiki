@@ -6,8 +6,8 @@ Use Projom\Storage\Database\Query\Operator;
 
 // Jane creates an account
 $userID = DB::query('User')->insert([ 'Username' => 'Jane.doe@example.com',
-                                   'Firstname' => 'Jane', 
-                                   'Lastname' => 'Doe' ]);
+                                      'Firstname' => 'Jane', 
+                                      'Lastname' => 'Doe' ]);
 
 // Find Janes account
 $records = DB::query('User')
@@ -47,6 +47,10 @@ $records = DB::query('User')
 ````
 ### Group filters
 ````
+use Projom\Storage\DB;
+Use Projom\Storage\Database\Query\Operator;
+use Projom\Storage\Database\Query\LogicalOperator;
+
 // Find all user records.
 // Where: ((Active = 0 AND Deleted = 0) OR (Username IS NOT NULL AND Password <> ''))
 $records = DB::query('User')
