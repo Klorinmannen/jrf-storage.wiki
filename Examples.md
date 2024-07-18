@@ -1,5 +1,3 @@
-# Examples
-
 ### Start the engine and load a driver
 ````
 use Projom\Storage\Database\Engine;
