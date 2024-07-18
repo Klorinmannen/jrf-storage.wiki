@@ -16,10 +16,10 @@ Engine::loadDriver([
 ## Using the bootstrap file
 
 ````
-use Projom\Storage\Boostrap;
+use Projom\Storage\Bootstrap;
 
 $driverConfig = [ ... ];
-Boostrap::start($driverConfig);
+Bootstrap::start($driverConfig);
 ````
 
 ## Reseting the engine
