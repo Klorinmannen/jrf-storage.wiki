@@ -33,7 +33,10 @@ public function remove(): int // Alias method for delete
 
 ### Join
 ````
-public function joinOn(string $currentCollectionWithField, Join $join, string|null $onCollectionWithField = null): Query
+public function joinOn(string $currentCollectionWithField, 
+    Join $join, 
+    string|null $onCollectionWithField = null
+): Query
 ````
 
 ### Filter
