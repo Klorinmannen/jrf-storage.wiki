@@ -1,4 +1,4 @@
-## Setting up
+## Starting and loading driver
 ````
 use Projom\Storage\Database\Engine;
 
