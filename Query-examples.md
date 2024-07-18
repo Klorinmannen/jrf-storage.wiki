@@ -1,4 +1,4 @@
-### Start the engine and load a driver
+## Setting up engine
 ````
 use Projom\Storage\Database\Engine;
 
@@ -14,7 +14,7 @@ Engine::loadDriver([
 ]);
 ````
 
-#### Using the bootstrap file
+### Using the bootstrap file
 
 This file can be edited at your own will to "start" the module, loading drivers with their configuration.
 ````
@@ -30,28 +30,30 @@ use Projom\Storage\Database\Engine;
 Engine::clear();
 ````
 
-### Query procedures
+## Query recipes
+
+### Common procedures
 ````
 use Projom\Storage\DB;
 Use Projom\Storage\Database\Query\Operator;
 
 // Jane creates an account
-$userID = DB::query('User')->add([ 'Username' => 'Jane.doe@example.com',
+$userID = DB::query('User')->insert([ 'Username' => 'Jane.doe@example.com',
                                    'Firstname' => 'Jane', 
                                    'Lastname' => 'Doe' ]);
 
 // Find Janes account
 $records = DB::query('User')
              ->filterOn([ 'UserID' => $userID ])
-             ->get([ 'UserID', 'Username' ]);
+             ->select([ 'UserID', 'Username' ]);
 
 // John hacks Janes account
 $affectedRows = DB::query('User')
                   ->filterOn([ 'UserID' => '$userID' ])
-                  ->modify([ 'Firstname' => 'John', 'Password' => 'password' ]);
+                  ->update([ 'Firstname' => 'John', 'Password' => 'password' ]);
 
 // Remove Janes account because John hacked it
-$affectedRows = DB::query('User')->filterOn([ 'UserID' => $userID ])->remove();
+$affectedRows = DB::query('User')->filterOn([ 'UserID' => $userID ])->delete();
 ````
 ### Stacking filters
 ````
@@ -96,15 +98,6 @@ DB::query('User')->filterOn([ 'UserID' => $userIDs ], Operator::IN)->modify([ 'A
 
 DB::query('User')->filterOn([ 'UserID' => $userIDs ], Operator::IN)->remove();
 ````
-### Fetch
-````
-use Projom\Storage\DB;
-Use Projom\Storage\Query\Database\Operator;
-
-DB::query('User')->fetch('Username', 'John.doe@example.com');
-
-DB::query('User')->fetch('Firstname', [ 'Jane', 'John' ], Operator::IN);
-````
 ### Joins
 ````
 use Projom\Storage\DB;
@@ -126,7 +119,17 @@ DB::query('User')->select('Username', 'MAX(UserID)');
 DB::query('User')->select(['UserID', 'MIN(CreatedAt)']);
 
 ````
-### Your own sql
+## Fetch
+````
+use Projom\Storage\DB;
+Use Projom\Storage\Query\Database\Operator;
+
+DB::query('User')->fetch('Username', 'John.doe@example.com');
+
+DB::query('User')->fetch('Firstname', [ 'Jane', 'John' ], Operator::IN);
+````
+
+## Your own sql
 ````
 use Projom\Storage\DB;
 
