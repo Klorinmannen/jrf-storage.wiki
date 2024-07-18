@@ -35,7 +35,7 @@ Engine::clear();
 ### Query procedures
 ````
 use Projom\Storage\DB;
-Use Projom\Storage\Query\Operator;
+Use Projom\Storage\Database\Query\Operator;
 
 // Jane creates an account
 $userID = DB::query('User')->add([ 'Username' => 'Jane.doe@example.com',
@@ -58,7 +58,7 @@ $affectedRows = DB::query('User')->filterOn([ 'UserID' => $userID ])->remove();
 ### Stacking filters
 ````
 use Projom\Storage\DB;
-Use Projom\Storage\Query\Operator;
+Use Projom\Storage\Database\Query\Operator;
 use Projom\Storage\Database\Query\LogicalOperator;
 
 // Update Users to be inactive and deleted
@@ -81,7 +81,7 @@ $records = DB::query('User')
 ### Multiple records
 ````
 use Projom\Storage\DB;
-Use Projom\Storage\Query\Operator;
+Use Projom\Storage\Database\Query\Operator;
 
 $users = [
     [ 'Username' => 'john.doe@example.com', 'Password' => 1234 ],
@@ -101,11 +101,21 @@ DB::query('User')->filterOn([ 'UserID' => $userIDs ], Operator::IN)->remove();
 ### Fetch
 ````
 use Projom\Storage\DB;
-Use Projom\Storage\Query\Operator;
+Use Projom\Storage\Query\Database\Operator;
 
 DB::query('User')->fetch('Username', 'John.doe@example.com');
 
 DB::query('User')->fetch('Firstname', [ 'Jane', 'John' ], Operator::IN);
+````
+### Joins
+````
+use Projom\Storage\DB;
+use Projom\Storage\Database\Query\Join;
+
+DB::query('User')->joinOn('User.UserID', Join::INNER, 'UserAccess.UserID');
+
+DB::query('User')->joinOn('User.UserID = UserAccess.UserID', Join::INNER);
+
 ````
 ### Aggregate functions
 ````
