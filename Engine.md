@@ -13,7 +13,7 @@ Engine::loadDriver([
 	'password' => 'password'
 ]);
 ````
-### Using the bootstrap file
+## Using the bootstrap file
 
 This file can be edited at your own will to "start" the module, loading drivers with their configuration.
 ````
@@ -22,7 +22,7 @@ use Projom\Storage\Boostrap;
 Boostrap::start();
 ````
 
-### Reseting the engine
+## Reseting the engine
 ````
 use Projom\Storage\Database\Engine;
 
