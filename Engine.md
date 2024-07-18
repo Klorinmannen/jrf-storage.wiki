@@ -15,11 +15,11 @@ Engine::loadDriver([
 ````
 ## Using the bootstrap file
 
-This file can be edited at your own will to "start" the module, loading drivers with their configuration.
 ````
 use Projom\Storage\Boostrap;
 
-Boostrap::start();
+$driverConfig = [ ... ];
+Boostrap::start($driverConfig);
 ````
 
 ## Reseting the engine
