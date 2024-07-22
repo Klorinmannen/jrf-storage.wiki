@@ -24,6 +24,10 @@ DB::query($collection)->filterOn(...)->update($fields);
 DB::query($collection)->filterOn(...)->delete();
 DB::query($collection)->fetch($field, $value, $operator);
 DB::sql($sql, $params);
+
+DB::startTransaction();
+DB::endTransaction();
+DB::revertTransaction();
 ````
 Usage [examples](https://github.com/Klorinmannen/projom-storage/wiki/Examples).
 
@@ -41,9 +45,8 @@ For database access a PDO is used.
 
 ## Future work
 ### MySQL/MariaDB
-* Transactions
 * Variable/Custom return objects
-* Set meta fields defaults depending on operations
+* Set meta field defaults
 * Schema query
 * Query multiple
 
