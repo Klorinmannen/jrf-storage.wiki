@@ -60,7 +60,6 @@ The logical operator chosen is used to combine this filter with the next coming 
 Grouping filters allows for constructing of more complex filters.
 
 Tip: Make use of named arguments.<br>
-Example: `DB::query('User')->filterOn([ ... ], logicalOperator: LogicalOperator::OR)->filterOn([ ... ], Operator::NOT_NULL);`
 ````
 public function filterOn(
     array $fieldsWithValues,
