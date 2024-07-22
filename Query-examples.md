@@ -43,7 +43,6 @@ try {
     foreach ($userIDs as $userID)
         $userAccessRecords[] = [ 'UserID' => $userID, 'Role' => Role::user ];
 
-    // Update records.
     DB::query('UserAccess')->insert($userAccessRecords);
 
     DB::endTransaction();
