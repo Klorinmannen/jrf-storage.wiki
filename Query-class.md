@@ -20,7 +20,7 @@ public function modify(array $fieldsWithValues): int // Alias method for update
 ````
 
 ### Insert
-Returns the primary id of the inserted row.
+Returns the primary id of the inserted row.<br>
 The input array is 2-dimensional. Representing list of records to be inserted 
 Example: [ [ 'Username' => ' john@... ' ], [ 'Username' => 'jane@...' ], [ ... ] ]
 ````
