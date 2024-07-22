@@ -5,9 +5,9 @@ use Projom\Storage\DB;
 Use Projom\Storage\Database\Query\Operator;
 
 // Jane creates an account
-$userID = DB::query('User')->insert([ 'Username' => 'Jane.doe@example.com',
-                                      'Firstname' => 'Jane', 
-                                      'Lastname' => 'Doe' ]);
+$userID = DB::query('User')->insert([[ 'Username' => 'Jane.doe@example.com',
+                                       'Firstname' => 'Jane', 
+                                       'Lastname' => 'Doe' ]]);
 
 // Find Janes account
 $records = DB::query('User')
@@ -70,9 +70,13 @@ $users = [
     [ 'Username' => 'jane.doe@example.com', 'Password' => 1234 ]
 ];
 
+// One single statement.
+$firstInsertedUserID = DB::query('User')->insert($users);
+
+// Running one statement per record inserted, allows for more work to be done.
 $userIDs = [];
 foreach ($users as $user)
-    $userIDs[] = DB::query('User')->add($user);
+    $userIDs[] = DB::query('User')->insert([$user]);
 
 DB::query('User')->filterOn([ 'UserID' => $userIDs ], Operator::IN)->select('*');
 
