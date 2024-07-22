@@ -25,10 +25,11 @@ $affectedRows = DB::query('User')->filterOn([ 'UserID' => $userID ])->delete();
 
 ### Transactions
 ````
-
-// Example adding users.
+use Projom\Storage\DB;
 
 try {
+
+    // Example adding users.
 
     DB::startTransaction();
 
