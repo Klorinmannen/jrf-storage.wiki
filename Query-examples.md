@@ -22,6 +22,38 @@ $affectedRows = DB::query('User')
 // Remove Janes account because John hacked it
 $affectedRows = DB::query('User')->filterOn([ 'UserID' => $userID ])->delete();
 ````
+
+### Transactions
+````
+
+// Example adding users.
+
+try {
+
+    DB::startTransaction();
+
+    $users = [ [ ... ], [ ... ], [ ... ], [ ... ] ];
+
+    $userIDs = [];
+    foreach ($users as $user)
+        $userIDs[] = DB::query('User')->insert([$user]);
+
+    $userAccessRecords = [];
+    foreach ($userIDs as $userID)
+        $userAccessRecords[] = [ 'UserID' => $userID, 'Role' => Role::user ];
+
+    // Update records.
+    DB::query('UserAccess')->insert($userAccessRecords);
+
+    DB::endTransaction();
+
+} catch (\Exception $e) {
+    DB::revertTransaction();
+    // Handle exception however you want.
+}
+
+````
+
 ### Stack filters
 ````
 use Projom\Storage\DB;
