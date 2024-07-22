@@ -61,9 +61,9 @@ Use Projom\Storage\Database\Query\Operator;
 use Projom\Storage\Database\Query\LogicalOperator;
 
 // Update records Deleted = -1 and Active = 0.
-// Where: (Username IS NOT NULL AND Name NOT IN (admin, system) AND Active <> 0 and Deleted = 0)
+// Result: (Username IS NOT NULL AND Name NOT IN (admin, system) AND Active <> 0 and Deleted = 0)
 $affectedRows = DB::query('User')
-                  ->filterOn([ 'Username' => null ], Operator::NOT_NULL)
+                  ->filterOn([ 'Username' => null ], Operator::IS_NOT_NULL)
                   ->filterOn([ 'Name' => [ 'admin', 'system' ] ], Operator::NOT_IN)
                   ->filterOn([ 'Active' => 0 ], Operator::NE)
                   ->filterOn([ 'Deleted' => 0 ], Operator::EQ)
@@ -84,14 +84,14 @@ Use Projom\Storage\Database\Query\Operator;
 use Projom\Storage\Database\Query\LogicalOperator;
 
 // Find all user records.
-// Where: ((Active = 0 AND Deleted = 0) OR (Username IS NOT NULL AND Password IS NOT NULL))
+// Result: (Active = 0 AND Deleted = 0 OR (Username IS NOT NULL AND Password IS NOT NULL))
 $records = DB::query('User')
               ->filterOn([ 'Active' => 0 ])
               ->filterOn([ 'Deleted' => 0 ], logicalOperator: LogicalOperator::OR)
-              ->filterOn([ 'Username' => null, 'Passoword' => null ], Operator::NOT_NULL, groupFilter: true)
+              ->filterOn([ 'Username' => null, 'Passoword' => null ], Operator::IS_NOT_NULL, groupFilter: true)
               ->select('*');
 ````
-### Multiple records
+### Insert multiple records
 ````
 use Projom\Storage\DB;
 Use Projom\Storage\Database\Query\Operator;
