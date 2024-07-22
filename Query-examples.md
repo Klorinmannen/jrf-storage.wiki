@@ -52,12 +52,11 @@ Use Projom\Storage\Database\Query\Operator;
 use Projom\Storage\Database\Query\LogicalOperator;
 
 // Find all user records.
-// Where: ((Active = 0 AND Deleted = 0) OR (Username IS NOT NULL AND Password <> ''))
+// Where: ((Active = 0 AND Deleted = 0) OR (Username IS NOT NULL AND Password IS NOT NULL))
 $records = DB::query('User')
               ->filterOn([ 'Active' => 0 ])
-              ->filterOn([ 'Deleted' => 0 ], logicalOperator::OR)
-              ->filterOn([ 'Username' => null ], Operator::NOT_NULL, groupFilter: true)
-              ->filterOn([ 'Passoword' => '' ], Operator::NE)
+              ->filterOn([ 'Deleted' => 0 ], logicalOperator: LogicalOperator::OR)
+              ->filterOn([ 'Username' => null, 'Passoword' => null ], Operator::NOT_NULL, groupFilter: true)
               ->select('*');
 ````
 ### Multiple records
