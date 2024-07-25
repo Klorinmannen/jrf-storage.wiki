@@ -4,7 +4,7 @@
 Simplified select statement with added filter.
 
 Returns a set of all matching records.<br>
-* Example use: DB::query('User')->fetch('Name', 'John');
+* Example use: `DB::query('User')->fetch('Name', 'John');`
 ````
 public function fetch(string $field, mixed $value, Operator $operator = Operator::EQ): array
 ````
@@ -17,7 +17,7 @@ The input is either a comma seperated list of fields or an array with fields as 
 * Example input: `'*'`
 * Example input: `'Name', 'Age'`
 * Example input: `'Name, Age'`
-* Example input: `[ 'Name', 'Age', 'Username' ]`
+* Example input: `...[ 'Name', 'Age', 'Username' ]`
 ````
 public function select(string ...$fields): array
 public function get(string ...$fields): array // Alias method for select
@@ -73,6 +73,8 @@ public function joinOn(
 ````
 
 ### Filter
+Every subsequent call to a filter method adds another "group", and a set of parentheses.
+
 #### filterOnGroup
 The first argument is a 2-dimensional array with the inner array representing filters.<br>
 * Example input: `[ ['UserID' Operator::IN, [13, 23, 213], LogicalOperator::AND], [...], [...] ]`
@@ -110,17 +112,28 @@ public function filterOn(
 ````
 
 ### Group
+
+* Example input: `'Name', 'Age'`
+* Example input: `'Name, Age'`
+* Example input: `...[ 'Name', 'Age', 'Username' ]`
+
 ````
 public function groupOn(string ...$fields): Query
 ````
 
-### Sort
+### Order
+
+* Example input: `['Name', 'Username', 'Age']`
+
 ````
 public function orderOn(array $sortFields): Query
 public function sortOn(array $sortFields): Query
 ````
 
 ### Limit
+
+* Example input: `10 / '10'`
+
 ````
 public function limit(int|string $limit): Query
 ````
