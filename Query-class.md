@@ -1,38 +1,53 @@
 ## Definition
 
 ### Fetch
-Returns a set of all matching records.
+Simplified select statement with added filter.
+
+Returns a set of all matching records.<br>
+* Example use: DB::query('User')->fetch('Name', 'John');
 ````
 public function fetch(string $field, mixed $value, Operator $operator = Operator::EQ): array
 ````
 
 ### Select
+Executes a select statement using all previously added query parts.
+
 Returns a set of all matching records.<br>
 The input is either a comma seperated list of fields or an array with fields as values.
+* Example input: `'*'`
+* Example input: `'Name', 'Age'`
+* Example input: `'Name, Age'`
+* Example input: `[ 'Name', 'Age', 'Username' ]`
 ````
 public function select(string ...$fields): array
 public function get(string ...$fields): array // Alias method for select
 ````
 
 ### Update
+Executes an update statement using joins and filters previously added to the query.
+
 Returns the number of affected rows.<br>
 The input is a 1-dimensional array of key-value pairs.<br>
-Example: `[ 'Username' => null, 'Password' => null ]`
+* Example input: `[ 'Username' => null, 'Password' => null ]`
 ````
 public function update(array $fieldsWithValues): int
 public function modify(array $fieldsWithValues): int // Alias method for update
 ````
 
 ### Insert
+Executes a insert statement.
+
 Returns the primary id of the inserted row.<br>
-The input array is 2-dimensional. Representing list of records to be inserted.<br>
-Example: `[ [ 'Username' => ' john@... ' ], [ 'Username' => 'jane@...' ], [ ... ] ]`
+The input array is 2-dimensional. Representing a list of records to be inserted.<br>
+* Example input: `[ [ 'Username' => ' john@... ' ], [ 'Username' => 'jane@...' ], [ ... ] ]`
 ````
 public function insert(array $fieldsWithValues): int
 public function add(array $fieldsWithValues): int // Alias method for insert
 ````
 
 ### Delete
+Executes a delete statement using joins and filters previously added to the query.
+
 Returns the number of affected rows.<br>
 Caution: Make sure to add a filter before calling this as it will delete everything not filtered out.
 ````
@@ -41,8 +56,14 @@ public function remove(): int // Alias method for delete
 ````
 
 ### Join
-Example: `DB::query('User')->joinOn('User.UserID', Join::LEFT, 'UserAccess.UserID');`<br>
-Result: "LEFT JOIN \`UserAccess\` ON \`User\`.\`UserID\` = \`UserAccess\`.\`UserID\"
+Join the current queried table with another table.<br>
+
+The first argument combines the queried current table and the field to join with.<br>
+The third argument is the combined table and field of the table to be joined in.<br>
+* Example use: `DB::query('User')->joinOn('User.UserID', Join::LEFT, 'UserAccess.UserID');`
+
+The third argument can be left out to create a manual join-on-clause.
+* Example use: `DB::query('User')->joinOn('User.UserID = UserAccess.UserID', Join::LEFT);`
 ````
 public function joinOn(
     string $currentCollectionWithField, 
@@ -52,20 +73,39 @@ public function joinOn(
 ````
 
 ### Filter
-The first argument is a key-value pair list of fields and corresponding value(s) to filter on.<br>
-Example: `[ 'UserID' => [13, 23, 213 ] ]`
+#### filterOnGroup
+The first argument is a 2-dimensional array with the inner array representing filters.<br>
+* Example input: `[ ['UserID' Operator::IN, [13, 23, 213], LogicalOperator::AND], [...], [...] ]`
 
-The logical operator chosen is used to combine this filter with the next coming filter.
+````
+public function filterOnGroup(
+    array $filterGroup,
+    LogicalOperator $logicalOperator = LogicalOperator::AND,
+): Query
+````
 
-Grouping filters allows for constructing of more complex filters.
+#### filterOnList
+First argument is a list of key-value pairs representing fields and their corresponding values.<br>
+All pairs in the list will use the same operator.<br>
+* Example input: `[ 'UserID' => [1, 2, 3], 'Name' => ['John', 'Jane'] ]`
 
-Tip: Make use of named arguments.<br>
+````
+public function filterOnList(
+    array $fieldsWithValues,
+    Operator::EQ,
+    LogicalOperator::AND  
+): Query
+````
+
+#### filterOn
+Set a filter on specified field and value to filter on.<br>
+* Example use: `DB::query('User')->filterOn('Name', 'John');`
 ````
 public function filterOn(
-    array $fieldsWithValues,
-    Operator $operator = Operator::EQ,
-    LogicalOperator $logicalOperator = LogicalOperator::AND,
-    bool $groupFilter = false
+    string $field,
+    mixed $value,
+    Operator::EQ,
+    LogicalOperator::AND  
 ): Query
 ````
 
@@ -76,6 +116,7 @@ public function groupOn(string ...$fields): Query
 
 ### Sort
 ````
+public function orderOn(array $sortFields): Query
 public function sortOn(array $sortFields): Query
 ````
 
