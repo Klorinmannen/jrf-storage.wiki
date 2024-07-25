@@ -56,7 +56,6 @@ try {
 
 ````
 ### Filters
-#### filterOn
 ````
 use Projom\Storage\DB;
 use Projom\Storage\Database\Query\Filter;
@@ -92,7 +91,6 @@ $affectedRows = DB::query('User')
                              'Active' => 0 ]);
 
 ````
-#### filterOnList
 ````
 use Projom\Storage\DB;
 use Projom\Storage\Database\Query\LogicalOperator;
@@ -103,8 +101,6 @@ $records = DB::query('User')
               ->filterOnList([ 'Active' => 0, 'Deleted' => 0 ], logicalOperator: LogicalOperator::OR)
               ->select('*');
 ````
-
-#### Group filters
 ````
 use Projom\Storage\DB;
 use Projom\Storage\Database\Query\Filter;
