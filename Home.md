@@ -34,6 +34,14 @@ DB::query($collection)->modifyfields);
 DB::query($collection)->delete();
 DB::query($collection)->destroy();
 
+DB::query($collection)->joinOn($currentCollectionWithField, $join, $onCollectionWithField);
+DB::query($collection)->groupOn($fields);
+
+DB::query($collection)->orderOn($fields);
+DB::query($collection)->sortOn($fields);
+
+DB::query($collection)->limit($limit);
+
 DB::query($collection)->filterOnGroup($filterGroup, $operator, $logicalOperator);
 DB::query($collection)->filterOnList($filterList, $operator, $logicalOperator);
 DB::query($collection)->filterOn($field, $value, $operator, $logicalOperator);
