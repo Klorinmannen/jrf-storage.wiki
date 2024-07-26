@@ -35,14 +35,25 @@ public function modify(array $fieldsWithValues): int // Alias method for update
 ````
 
 ### Insert
+#### Single
 Executes a insert statement.
 
 Returns the primary id of the inserted row.<br>
-The input array is 2-dimensional. Representing a list of records to be inserted.<br>
-* Example input: `[ [ 'Username' => ' john@... ' ], [ 'Username' => 'jane@...' ], [ ... ] ]`
+The input array is an array representing a record to be inserted.<br>
+* Example input: `[ 'Username' => ' john@... ' ], [ 'Username' => 'jane@...' ], [ ... ]`
 ````
 public function insert(array $fieldsWithValues): int
 public function add(array $fieldsWithValues): int // Alias method for insert
+````
+#### Multiple
+Executes a single insert statement for multiple records.
+
+Returns the primary id of the inserted row.<br>
+The input array is a 2-dimensional array representing a list of records to be inserted.<br>
+* Example input: `[ [ 'Username' => ' john@... ' ], [ 'Username' => 'jane@...' ], [ ... ] ]`
+````
+public function insertMultiple(array $fieldsWithValues): int
+public function addMultiple(array $fieldsWithValues): int // Alias method for insertMultiple
 ````
 
 ### Delete
