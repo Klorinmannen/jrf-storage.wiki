@@ -5,9 +5,9 @@ use Projom\Storage\DB;
 Use Projom\Storage\Database\Query\Operator;
 
 // Jane creates an account
-$userID = DB::query('User')->insert([[ 'Username' => 'Jane.doe@example.com',
-                                       'Firstname' => 'Jane', 
-                                       'Lastname' => 'Doe' ]]);
+$userID = DB::query('User')->insert([ 'Username' => 'Jane.doe@example.com',
+                                      'Firstname' => 'Jane', 
+                                      'Lastname' => 'Doe' ]);
 
 // Find Janes account
 $records = DB::query('User')
@@ -24,7 +24,120 @@ $affectedRows = DB::query('User')
                    ->filterOn('UserID', $userID)
                    ->delete();
 ````
+### Filters
+````
+use Projom\Storage\DB;
+use Projom\Storage\Database\Query\Filter;
+Use Projom\Storage\Database\Query\Operator;
+use Projom\Storage\Database\Query\LogicalOperator;
 
+// Result: ( ( Username IS NOT NULL ) AND ( Name NOT IN ( admin, system ) ) AND ( Active <> 0 ) AND ( Deleted = 0 ) )
+$affectedRows = DB::query('User')
+                  ->filterOn('Username', null, Operator::IS_NOT_NULL)
+                  ->filterOn('Name', ['admin', 'system'], Operator::NOT_IN)
+                  ->filterOn('Active', 0, Operator::NE)
+                  ->filterOn('Deleted', 0, Operator::EQ)
+                  ->update([ 'Deleted' => -1, 
+                             'Active' => 0 ]);
+````
+````
+use Projom\Storage\DB;
+use Projom\Storage\Database\Query\Filter;
+Use Projom\Storage\Database\Query\Operator;
+use Projom\Storage\Database\Query\LogicalOperator;
+
+$filterIsNotNull = Filter::build('Username', null, Operator::IS_NOT_NULL);
+$filterNotIn = Filter::build('Name', ['admin', 'system'], Operator::NOT_IN);
+
+$filterNE = Filter::build('Active', 0, Operator::NE);
+$filterEQ = Filter::build('Deleted', 0);
+
+// Result: ( ( Username IS NOT NULL AND Name NOT IN ( admin, system ) ) OR ( Active <> 0 AND Deleted = 0 ) )
+$affectedRows = DB::query('User')
+                  ->filterOnGroup(Filter::combine($filterIsNotNull, $filterNotIn))
+                  ->filterOnGroup(Filter::combine($filterNE, $filterEQ), LogicalOperator::OR)
+                  ->update([ 'Deleted' => -1, 
+                             'Active' => 0 ]);
+````
+````
+use Projom\Storage\DB;
+use Projom\Storage\Database\Query\LogicalOperator;
+
+// Result: ( Active = 0 OR Deleted = 0 )
+$records = DB::query('User')
+              ->filterOnList([ 'Active' => 0, 'Deleted' => 0 ], logicalOperator: LogicalOperator::OR)
+              ->select('*');
+````
+````
+use Projom\Storage\DB;
+use Projom\Storage\Database\Query\LogicalOperator;
+
+// Result: ( Username IS NOT NULL ) AND ( Active = 0 OR Deleted = 0 )
+$records = DB::query('User')
+              ->filterOn('Username', null, Operator::IS_NOT_NULL)
+              ->filterOnList([ 'Active' => 0, 'Deleted' => 0 ], logicalOperator: LogicalOperator::OR)
+              ->select('*');
+````
+````
+use Projom\Storage\DB;
+use Projom\Storage\Database\Query\Filter;
+Use Projom\Storage\Database\Query\Operator;
+use Projom\Storage\Database\Query\LogicalOperator;
+
+$filterEQ = Filter::buildGroup(['Active' => 0, 'Deleted' => 0], logicalOperator: LogicalOperator::OR);
+$filterNotNull = Filter::buildGroup(['Username' => null, 'Passoword' => null], Operator::IS_NOT_NULL);
+
+// Result: ( ( Active = 0 OR Deleted = 0 ) OR ( Username IS NOT NULL AND Password IS NOT NULL ) )
+$records = DB::query('User')
+              ->filterOnGroup($filterEQ)
+              ->filterOnGroup($filterNotNull, logicalOperator::OR)
+              ->select('*');
+````
+````
+use Projom\Storage\DB;
+use Projom\Storage\Database\Query\Filter;
+Use Projom\Storage\Database\Query\Operator;
+use Projom\Storage\Database\Query\LogicalOperator;
+
+$filterEQ = Filter::buildGroup(['Active' => 0, 'Deleted' => 0], logicalOperator: LogicalOperator::OR);
+$filterNotNull = Filter::buildGroup(['Username' => null, 'Passoword' => null], Operator::IS_NOT_NULL);
+
+// Result: ( Active = 0 OR Deleted = 0 AND Username IS NOT NULL AND Password IS NOT NULL )
+$records = DB::query('User')
+              ->filterOnGroup(Filter::combine(...$filterEQ, ...$filterNotNull))
+              ->select('*');
+````
+### Insert records
+````
+use Projom\Storage\DB;
+Use Projom\Storage\Database\Query\Operator;
+
+$users = [
+    [ 'Username' => 'john.doe@example.com', 'Password' => 1234 ],
+    [ 'Username' => 'jane.doe@example.com', 'Password' => 1234 ]
+];
+
+// Single statement
+$firstInsertedUserID = DB::query('User')->insertMultiple($users);
+````
+````
+use Projom\Storage\DB;
+Use Projom\Storage\Database\Query\Operator;
+
+$users = [
+    [ 'Username' => 'john.doe@example.com', 'Password' => 1234 ],
+    [ 'Username' => 'jane.doe@example.com', 'Password' => 1234 ]
+];
+
+// Multiple statements, allows for more work to be done.
+$userIDs = [];
+foreach ($users as $user)
+    $userIDs[] = DB::query('User')->insert($user);
+
+DB::query('User')->filterOn('UserID', $userIDs, Operator::IN)->select('*');
+DB::query('User')->filterOn('UserID', $userIDs, Operator::IN)->update([ 'Active' => -1 ]);
+DB::query('User')->filterOn('UserID', $userIDs, Operator::IN)->delete();
+````
 ### Transactions
 ````
 use Projom\Storage\DB;
@@ -39,7 +152,7 @@ try {
 
     $userIDs = [];
     foreach ($users as $user)
-        $userIDs[] = DB::query('User')->insert([$user]);
+        $userIDs[] = DB::query('User')->insert($user);
 
     $userAccessRecords = [];
     foreach ($userIDs as $userID)
@@ -53,105 +166,6 @@ try {
     DB::revertTransaction();
     // Handle exception however you want.
 }
-
-````
-### Filters
-````
-use Projom\Storage\DB;
-use Projom\Storage\Database\Query\Filter;
-Use Projom\Storage\Database\Query\Operator;
-use Projom\Storage\Database\Query\LogicalOperator;
-
-
-// Update records Deleted = -1 and Active = 0.
-// Result: ( ( Username IS NOT NULL ) AND ( Name NOT IN ( admin, system ) ) AND ( Active <> 0 ) AND ( Deleted = 0 ) )
-$affectedRows = DB::query('User')
-                  ->filterOn('Username', null, Operator::IS_NOT_NULL)
-                  ->filterOn('Name', ['admin', 'system'], Operator::NOT_IN)
-                  ->filterOn('Active', 0, Operator::NE)
-                  ->filterOn('Deleted', 0, Operator::EQ)
-                  ->update([ 'Deleted' => -1, 
-                             'Active' => 0 ]);
-
-// Different approach offers more variety
-// Result: ( ( Username IS NOT NULL AND Name NOT IN ( admin, system ) ) OR ( Active <> 0 AND Deleted = 0 ) )
-
-$filterIsNotNull = Filter::build('Username', null, Operator::IS_NOT_NULL);
-$filterNotIn = Filter::build('Name', ['admin', 'system'], Operator::NOT_IN);
-$filter1 = Filter::combine($filterIsNotNull, $filterNotIn);
-
-$filterNE = Filter::build('Active', 0, Operator::NE);
-$filterEQ = Filter::build('Deleted', 0);
-$filer2 = Filter::combine($filterNE, $filterEQ);
-
-$affectedRows = DB::query('User')
-                  ->filterOnGroup($filter1)
-                  ->filterOnGroup($filter2, LogicalOperator::OR)
-                  ->update([ 'Deleted' => -1, 
-                             'Active' => 0 ]);
-
-````
-````
-use Projom\Storage\DB;
-use Projom\Storage\Database\Query\LogicalOperator;
-
-// Find all inactive or deleted users
-// Result: ( Active = 0 OR Deleted = 0 )
-$records = DB::query('User')
-              ->filterOnList([ 'Active' => 0, 'Deleted' => 0 ], logicalOperator: LogicalOperator::OR)
-              ->select('*');
-````
-````
-use Projom\Storage\DB;
-use Projom\Storage\Database\Query\Filter;
-Use Projom\Storage\Database\Query\Operator;
-use Projom\Storage\Database\Query\LogicalOperator;
-
-
-// Find all user records.
-// Result: ( ( Active = 0 OR Deleted = 0 ) OR ( Username IS NOT NULL AND Password IS NOT NULL ) )
-
-$filterEQ = Filter::buildGroup(['Active' => 0, 'Deleted' => 0], logicalOperator: LogicalOperator::OR);
-$filterNotNull = Filter::buildGroup(['Username' => null, 'Passoword' => null], Operator::IS_NOT_NULL);
-
-$records = DB::query('User')
-              ->filterOnGroup($filterEQ)
-              ->filterOnGroup($filterNotNull, logicalOperator::OR)
-              ->select('*');
-
-// Different approach
-// Result: ( Active = 0 OR Deleted = 0 AND Username IS NOT NULL AND Password IS NOT NULL )
-
-$filterEQ = Filter::buildGroup(['Active' => 0, 'Deleted' => 0], logicalOperator: LogicalOperator::OR);
-$filterNotNull = Filter::buildGroup(['Username' => null, 'Passoword' => null], Operator::IS_NOT_NULL);
-$filter = Filter::combine(...$filterEQ, ...$filterNotNull);
-
-$records = DB::query('User')
-              ->filterOnGroup($filter)
-              ->select('*');
-
-````
-### Insert multiple records
-````
-use Projom\Storage\DB;
-Use Projom\Storage\Database\Query\Operator;
-
-$users = [
-    [ 'Username' => 'john.doe@example.com', 'Password' => 1234 ],
-    [ 'Username' => 'jane.doe@example.com', 'Password' => 1234 ]
-];
-
-// One single statement.
-$firstInsertedUserID = DB::query('User')->insert($users);
-
-// Running one statement per record inserted, allows for more work to be done.
-$userIDs = [];
-foreach ($users as $user)
-    $userIDs[] = DB::query('User')->insert([$user]);
-
-DB::query('User')->filterOn('UserID', $userIDs, Operator::IN)->select('*');
-DB::query('User')->filterOn('UserID', $userIDs, Operator::IN)->update([ 'Active' => -1 ]);
-DB::query('User')->filterOn('UserID', $userIDs, Operator::IN)->delete();
 ````
 ### Joins
 ````
