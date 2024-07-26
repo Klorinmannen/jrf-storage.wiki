@@ -18,11 +18,26 @@ $config = [
 
 Engine::loadDriver($config);
 
-DB::query($collection)->insert($fields);
-DB::query($collection)->filterOn(...)->select($fields);
-DB::query($collection)->filterOn(...)->update($fields);
-DB::query($collection)->filterOn(...)->delete();
 DB::query($collection)->fetch($field, $value, $operator);
+DB::query($collection)->select($fields);
+DB::query($collection)->get(fields);
+
+DB::query($collection)->insert($fields);
+DB::query($collection)->addfields);
+
+DB::query($collection)->insertMultiple([$fields]);
+DB::query($collection)->addMultiple([$fields]);
+
+DB::query($collection)->update($fields);
+DB::query($collection)->modifyfields);
+
+DB::query($collection)->delete();
+DB::query($collection)->destroy();
+
+DB::query($collection)->filterOnGroup($filterGroup, $operator, $logicalOperator);
+DB::query($collection)->filterOnList($filterList, $operator, $logicalOperator);
+DB::query($collection)->filterOn($field, $value, $operator, $logicalOperator);
+
 DB::sql($sql, $params);
 
 DB::startTransaction();
