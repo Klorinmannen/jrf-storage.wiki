@@ -63,16 +63,16 @@ $affectedRows = DB::query('User')
 use Projom\Storage\DB;
 use Projom\Storage\Database\Query\LogicalOperator;
 
-// Result: ( Active = 0 OR Deleted = 0 )
+// Result: ( Active = 0 AND Deleted = 0 )
 $records = DB::query('User')
-              ->filterOnList([ 'Active' => 0, 'Deleted' => 0 ], logicalOperator: LogicalOperator::OR)
+              ->filterOnList([ 'Active' => 0, 'Deleted' => 0 ])
               ->select('*');
 ````
 ````
 use Projom\Storage\DB;
 use Projom\Storage\Database\Query\LogicalOperator;
 
-// Result: ( Username IS NOT NULL ) AND ( Active = 0 OR Deleted = 0 )
+// Result: ( Username IS NOT NULL ) OR ( Active = 0 AND Deleted = 0 )
 $records = DB::query('User')
               ->filterOn('Username', null, Operator::IS_NOT_NULL)
               ->filterOnList([ 'Active' => 0, 'Deleted' => 0 ], logicalOperator: LogicalOperator::OR)
