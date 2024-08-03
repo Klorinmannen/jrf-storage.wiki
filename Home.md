@@ -23,13 +23,13 @@ DB::query($collection)->select($fields);
 DB::query($collection)->get(fields);
 
 DB::query($collection)->insert($fields);
-DB::query($collection)->addfields);
+DB::query($collection)->add(fields);
 
 DB::query($collection)->insertMultiple([$fields]);
 DB::query($collection)->addMultiple([$fields]);
 
 DB::query($collection)->update($fields);
-DB::query($collection)->modifyfields);
+DB::query($collection)->modify($fields);
 
 DB::query($collection)->delete();
 DB::query($collection)->destroy();
