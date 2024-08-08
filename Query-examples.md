@@ -188,7 +188,7 @@ DB::query('User')->select('Username', 'MAX(UserID)');
 DB::query('User')->select(['UserID', 'MIN(CreatedAt)']);
 
 ````
-## Fetch
+### Fetch
 ````
 use Projom\Storage\DB;
 Use Projom\Storage\Query\Database\Operator;
@@ -198,7 +198,7 @@ DB::query('User')->fetch('Username', 'John.doe@example.com');
 DB::query('User')->fetch('Firstname', [ 'Jane', 'John' ], Operator::IN);
 ````
 
-## Your own sql
+### Your own sql
 ````
 use Projom\Storage\DB;
 
