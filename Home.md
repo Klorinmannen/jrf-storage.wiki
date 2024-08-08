@@ -52,7 +52,7 @@ DB::startTransaction();
 DB::endTransaction();
 DB::revertTransaction();
 ````
-Usage [examples](https://github.com/Klorinmannen/projom-storage/wiki/Query-examples).
+Usage [examples](https://github.com/Klorinmannen/projom-storage/wiki/Query#query-examples).
 
 ## Description 
 The projom storage module provides a query builder with a set of methods to query a data store with the goal to provide a simple and easy-to-use interface.
