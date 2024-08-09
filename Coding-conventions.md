@@ -5,7 +5,7 @@ Objects implements a static ``::create`` method and takes same arguments as the 
 
 If the object is a simpler DTO-like object the new keyword can be used.
 
-### Examples
+#### Examples
 ````
 $customType = CustomType::create($args);
 $customDTO = new CustomDTO($args);
@@ -22,7 +22,7 @@ Ordering of types in a union, from left to right.
 
 If the method can return any type, the keyword ``mixed`` can be used.
 
-### Examples
+#### Examples
 ````
 public function methodA(): null|string|int|float|array|object {}
 public function methodB(): mixed {}
@@ -74,7 +74,7 @@ $array = [
 A method may have up to three arguments. If its necessary, this can be stretched to four.<br>
 Depending on the context, if theres a need to have more than 3-4 arguments consider using an array or DTO.
 
-### Examples
+#### Examples
 ````
 // Ok
 public function methodA(int $r, int $g, int $b, int $a): string
