@@ -112,7 +112,7 @@ public function methodC($array): string
 Try to capture the return value as the variable mentioned by the methods name.<br>
 Try not to put a method call on the return statement.
 
-Examples
+#### Examples
 ````
 // Ok
 public function createUser(string $username, string $password): User
