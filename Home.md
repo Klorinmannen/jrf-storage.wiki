@@ -8,11 +8,11 @@ Engine::start();
 
 $config = [ 
    'driver' => 'mysql',
-   'database' => 'my-site-db'
-   'host' => 'localhost',
-   'port' => '3306',
    'username' => 'root',
    'password' => 'root',
+   'host' => 'localhost',
+   'port' => '3306',
+   'database' => 'my-site-db'
    ...
 ];
 
