@@ -43,6 +43,8 @@ If theres one or two elements in the array, they should be written on the same l
 If any of the elements is an array it should be on a new line.<br>
 Each new array level should be indent be either four spaces or one tab.<br>
 No white spaces between the elements and brackets.
+
+#### Examples
 ````
 $array = ['key' => 'value', 'key2' => 'value2'];
 
