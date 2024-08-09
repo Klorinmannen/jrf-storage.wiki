@@ -24,9 +24,9 @@ If the method can return any type, the keyword ``mixed`` can be used.
 
 ### Examples
 ````
-public function method(): null|string|int|float|array|object {}
-public function method(): mixed {}
-public function method(null|string|int $args): null|array|CustomType {}
+public function methodA(): null|string|int|float|array|object {}
+public function methodB(): mixed {}
+public function methodC(null|string|int $args): null|array|CustomType {}
 ````
 
 Nullable return types are achieved by using union typing.
@@ -70,9 +70,16 @@ $array = [
 ## Method arguments
 
 A method may have up to three arguments. If its necessary, this can be stretched to four.<br>
-If theres a need to have more than 3-4 arguments consider using an array or DTO, depending on the context.
+Depending on the context, if theres a need to have more than 3-4 arguments consider using an array or DTO.
 
 ### Examples
 ````
+// Ok
+public function methodA(int $r, int $g, int $b, int $a): string
 
+// Not ok, consider using an array to transfer a list of users.
+public function methodB(User $userA, User $userB, User $userC, User $userD): string
+
+// List of users.
+public function methodB(array $userList): string
 ````
