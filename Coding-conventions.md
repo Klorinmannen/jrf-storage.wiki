@@ -107,3 +107,26 @@ public function methodC($array): string
 // Ok
 [$to, $cc, $bcc] = static::sortRecipients($recipients);
 ````
+### Return value
+
+Try to capture the return value as the variable mentioned by the methods name.<br>
+Try not to put a method call on the return statement.
+
+Examples
+````
+// Ok
+public function createUser(string $username, string $password): User
+{
+    // Do some work to create a user.
+    $user = userService::createUser( ... );
+
+    return $user;
+}
+
+// I wont hang anyone, but...
+public function createUser(string $username, string $password): User
+{
+    // Do some work to create a user.
+    return userService::createUser( ... );
+}
+````
