@@ -42,7 +42,8 @@ For simpler data, not uniquely identified, arrays should be used.
 If theres one or two elements in the array, they should be written on the same line.<br>
 If any of the elements is an array it should be on a new line.<br>
 Each new array level should be indent be either four spaces or one tab.<br>
-No white spaces between the elements and brackets.
+No white spaces between the elements and brackets.<br>
+Array unpacking and variadics are encouraged.
 
 #### Examples
 ````
@@ -67,12 +68,23 @@ $array = [
         'key3' => 'value3'
     ]
 ];
+
+// Merge two or more arrays
+$array = [...$array1, ...$array2];
+
+// Unpack
+[$to, $cc, $bcc] = $recipients;
+
+foreach ($recipients as [$to, $cc, $bcc]) { ... }
 ````
 
-## Method arguments
+## Methods
 
+### Arguments
 A method may have up to three arguments. If its necessary, this can be stretched to four.<br>
-Depending on the context, if theres a need to have more than 3-4 arguments consider using an array or DTO.
+Depending on the context, if theres a need to have more than 3-4 arguments consider using an array or DTO.<br>
+
+Never create an array directly as an argument.<br>
 
 #### Examples
 ````
@@ -84,4 +96,14 @@ public function methodB(User $userA, User $userB, User $userC, User $userD): str
 
 // List of users.
 public function methodB(array $userList): string
+
+// Not ok
+public function methodC(['key' => 'value']): string
+
+// Better
+$array = ['key' => 'value'];
+public function methodC($array): string
+
+// Ok
+[$to, $cc, $bcc] = static::sortRecipients($recipients);
 ````
