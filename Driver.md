@@ -1,10 +1,6 @@
 ## Configuration
 
-The current supported structure for a driver configuration.<br>
-
-The $options array is meant to be a way to dynamicaly initiate the driver with a certain behaviour.<br>
-For example the mysql driver PDO can be created with attributes using $options.
-
+The current supported structure for a driver configuration.
 ````
 $config = [
     'driver' => 'mysql',
@@ -16,5 +12,13 @@ $config = [
     'charset' => 'charset',
     'collation' => 'collation',
     'options' => []
+];
+````
+
+The idea and purpose of the ``$options`` array is to offer a way to dynamically initiate the driver with certain behaviour.<br>
+At the moment it supports loading the mysql driver PDO with chosen attributes.
+````
+$options = [
+    'ATTR_DEFAULT_FETCH_MODE' => 'FETCH_ASSOC'
 ];
 ````
