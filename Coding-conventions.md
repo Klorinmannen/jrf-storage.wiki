@@ -3,7 +3,7 @@
 
 Objects implements a static ``::create`` method and takes same arguments as the constructor.<br>
 
-If the object is a simpler DTO-like object the new keyword can be used.
+If the object is a simpler DTO-like object the new keyword can be used as these usually have public readonly members.
 
 #### Examples
 ````
