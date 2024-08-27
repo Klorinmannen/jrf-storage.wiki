@@ -5,7 +5,7 @@ It offers an interface through the dispatch method to the in-use driver, issuing
 
 ### Starting the engine
 
-The method starts the engine into a default mode.
+Boots the engine into a default mode
 ````
 use Projom\Storage\Database\Engine;
 
@@ -14,7 +14,7 @@ Engine::start();
 
 ### Clearing the engine
 
-This method resets the engine entirely as if the engine was never started.
+Resets the engine entirely as if the engine was never started.
 ````
 use Projom\Storage\Database\Engine;
 
@@ -23,11 +23,11 @@ Engine::clear();
 
 ### Loading a driver
 
-This mehod takes an array as your credentials configuration.<br>
-Such as the information to build a dsn, username and password.
+Load your driver using an array as your credentials configuration.<br>
+Information such as dsn, username and password.
 
 This method can be called multiple times to load more than one driver.<br>
-The last driver loaded will be the one in-use.
+The last driver loaded will be the one in-use as default.
 ````
 use Projom\Storage\Database\Engine;
 
