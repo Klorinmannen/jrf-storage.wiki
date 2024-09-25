@@ -68,10 +68,7 @@ For database access a PDO is used.
 
 ## Future work
 ### MySQL/MariaDB
-* Variable/Custom return objects
-* Set meta field defaults
-* Schema query
-* Query multiple
+See [issues](https://github.com/Klorinmannen/projom-storage/issues)
 
 ### SQLite
 * To be implemented
