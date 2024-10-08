@@ -2,7 +2,7 @@
 
 The default data store access is achieved through PDO-object.<br>
 
-## Configuration
+## Configuration 
 
 The current supported structure for a driver configuration.
 ````
