@@ -1,5 +1,5 @@
 # The projom storage module
-## Synopsis
+## Synopsis 
 ````
 use Projom\Storage\Database\Engine;
 use Projom\Storage\DB;
