@@ -1,4 +1,4 @@
-## How to use
+## How to use 
 
 The purpose of the engine is to load in drivers and keep track of them.<br>
 It offers an interface through the dispatch method to the in-use driver, issuing actions to the driver.
