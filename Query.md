@@ -150,7 +150,7 @@ public function limit(int|string $limit): Query
 ````
 
 ## Query examples
-### Common procedures
+### Common procedures 
 ````
 use Projom\Storage\DB;
 Use Projom\Storage\Database\Query\Operator;
