@@ -9,7 +9,7 @@ Returns a set of all matching records.<br>
 public function fetch(string $field, mixed $value, Operator $operator = Operator::EQ): array
 ````
 
-### Select
+### Select 
 Executes a select statement using all previously added query parts.
 
 Returns a set of all matching records.<br>
