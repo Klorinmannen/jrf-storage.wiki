@@ -77,7 +77,7 @@ Set your own pre-made dsn.
 <br>If a pre-made dsn is set, other configuration values may be left out as the pre-made dsn will be used.
 
 ### Username & Password
-This is the username as password required to access the database.
+This is the username and password required to access the database.
 <br>If your connection does not require either, set them as null.
 
 ### Host, port and database
