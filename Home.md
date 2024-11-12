@@ -1,70 +1,108 @@
 # The projom storage module
 ## Synopsis 
-````
-use Projom\Storage\Database\Engine;
-use Projom\Storage\DB;
 
-Engine::start();
+Configuring the engine, setting up a driver with a connection.
+````
+use Projom\Storage\Engine;
 
 $config = [ 
    'driver' => 'mysql',
-   'username' => 'root',
-   'password' => 'root',
-   'host' => 'localhost',
-   'port' => '3306',
-   'database' => 'my-site-db'
-   ...
+   'connections' => [
+      [
+         'name' => 'connectionName',
+         'username' => 'root',
+         'password' => 'root',
+         'host' => 'localhost',
+         'port' => '3306',
+         'database' => 'databaseName'
+      ]
+   ]
 ];
 
+Engine::start();
 Engine::loadDriver($config);
+````
+Using the SQL query builder through the MySQL interface.
+````
+use Projom\Storage\Query\MySQLQuery;
+use Projom\Storage\SQL\Util\Filter;
+use Projom\Storage\SQL\Util\Join;
+use Projom\Storage\SQL\Util\Operator;
 
-DB::query($collection)->fetch($field, $value, $operator);
-DB::query($collection)->select($fields);
-DB::query($collection)->get(fields);
+// Add a user
+$userID = MySQLQuery::query('User')
+            ->insert(['Username' => 'jane.doe@example.com', 
+                      'Name' => 'Jane',
+                      'Lastname' => 'Doe']);
 
-DB::query($collection)->insert($fields);
-DB::query($collection)->add(fields);
+// Select a user
+$users = MySQLQuery::query('User')
+            ->filterOn('UserID', $userID)
+            ->select();
 
-DB::query($collection)->insertMultiple([$fields]);
-DB::query($collection)->addMultiple([$fields]);
+// Update a user
+MySQLQuery::query('User')
+   ->filterOn('UserID', $userID)
+   ->update(['Username' => 'a new username']);
 
-DB::query($collection)->update($fields);
-DB::query($collection)->modify($fields);
+// Delete a user
+MySQLQuery::query('User')
+   ->filterOn('UserID', $userID)
+   ->delete();
+````
+Using the MySQL model.
+````
+use Projom\Storage\Model\MySQLModel;
 
-DB::query($collection)->delete();
-DB::query($collection)->destroy();
+class User
+{
+   use MySQLModel;
 
-DB::query($collection)->joinOn($currentCollectionWithField, $join, $onCollectionWithField);
-DB::query($collection)->groupOn($fields);
+   // Abstract method
+   public function primaryField(): string
+   {
+      return 'UserID';
+   }
+}
 
-DB::query($collection)->orderOn($fields);
-DB::query($collection)->sortOn($fields);
+$user = new User();
 
-DB::query($collection)->limit($limit);
+// Add a user
+$userID = $user->create($newUser);
 
-DB::query($collection)->filterOnGroup($filterGroup, $operator, $logicalOperator);
-DB::query($collection)->filterOnList($filterList, $operator, $logicalOperator);
-DB::query($collection)->filterOn($field, $value, $operator, $logicalOperator);
+// Find that user
+$userRecord = $user->find($userID);
 
-DB::sql($sql, $params);
+// Update that user
+$user->update($UserID, $data);
 
-DB::startTransaction();
-DB::endTransaction();
-DB::revertTransaction();
+// Delete that user
+$user->delete($userID);
+
+// Clone that user
+$userRecordClone = $user->clone($userID);
 ````
 Usage [examples](https://github.com/Klorinmannen/projom-storage/wiki/Query#query-examples).
 
 ## Description 
-The projom storage module provides a query builder with a set of methods to query a data store with the goal to provide a simple and easy-to-use interface.
+The projom storage module provides a sql query builder and a mysql model with a set of methods to query a database, 
+with the goal to provide a simple and easy-to-use interface for database interactions.
+
+The mysql model provides an easy way to create a "repository"-like pattern 
+and can easily be used together with dependency injection and is easy to mock.
+The model makes use of the sql query builder to execute quries.
 
 The module uses an engine which loads drivers, the drivers are in turn responsible for the execution of each query made.
 
-When a query is inititated the query builder is created with the driver currently in use by the engine.
+Each driver can be configured to hold multiple connections.
+
+When a query is inititated the query builder is created with the driver currently in use by the engine 
+and thus whatever connection is active with the driver at that moment.
 
 ## Notations
 The module uses ::create factory method on objects instead of calling new directly.
 
-For database access a PDO is used.
+The mysql driver makes use of PDO for its connections.
 
 ## Future work
 ### MySQL/MariaDB
@@ -79,5 +117,3 @@ See [issues](https://github.com/Klorinmannen/projom-storage/issues)
 ## Need help?
 Need help? Start a discussion.<br>
 Want a change? Start a discussion.<br>
-
-
