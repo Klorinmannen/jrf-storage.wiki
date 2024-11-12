@@ -1,3 +1,44 @@
+# MySQL
+## Running queries
+Start a query by calling the query method from your prefered interface, such as the MySQLQuery.
+
+When a query is built it will remain with the query builder untill one of the four execution methods is called -Select, Update, Insert or Delete. Once one of these methods have been called on the query is executed.
+
+The query is executed with the connection currently active with the driver.
+
+Start query
+````
+use Projom\Storage\Query\MySQLQuery;
+
+MySQLQuery::query($table);
+````
+Execute a select query
+````
+use Projom\Storage\Query\MySQLQuery;
+
+MySQLQuery::query($table)->select();
+````
+To change connection
+````
+use Projom\Storage\Query\MySQLQuery;
+
+MySQLQuery::useConnection($name);
+````
+Transactions
+````
+use Projom\Storage\Query\MySQLQuery;
+
+MySQLQuery::startTransaction();
+MySQLQuery::endTransaction();
+MySQLQuery::revertTransaction();
+````
+Your own sql
+````
+use Projom\Storage\Query\MySQLQuery;
+
+MySQLQuery::sql($sql, $params);
+````
+
 # Driver configuration
 ### Synopsis
 The current supported configuration structure to load and set a driver with connections.
@@ -35,7 +76,7 @@ This is the name of the driver to be loaded and initiated with the given connect
 There is only one driver available at the moment, "mysql".
 
 ### Options
-The purpose is to offer a way to dynamically initiate the driver with certain behaviour, setting options as the driver is set up.
+The purpose is to offer a way to dynamically initiate the driver with certain behaviour. Setting driver options as it is loaded.
 
 There is only one option available at the moment.
 ````
