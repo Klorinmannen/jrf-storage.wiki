@@ -9,12 +9,12 @@ $config = [
    'driver' => 'mysql',
    'connections' => [
       [
-         'name' => 'connectionName',
+         'name' => 'connection-name',
          'username' => 'root',
          'password' => 'root',
          'host' => 'localhost',
          'port' => '3306',
-         'database' => 'databaseName'
+         'database' => 'database-name'
       ]
    ]
 ];
@@ -30,25 +30,18 @@ use Projom\Storage\SQL\Util\Join;
 use Projom\Storage\SQL\Util\Operator;
 
 // Add a user
-$userID = MySQLQuery::query('User')
-            ->insert(['Username' => 'jane.doe@example.com', 
-                      'Name' => 'Jane',
-                      'Lastname' => 'Doe']);
+$userID = MySQLQuery::query('User')->insert(['Username' => 'jane.doe@example.com', 
+                                             'Name' => 'Jane',
+                                             'Lastname' => 'Doe']);
 
 // Select a user
-$users = MySQLQuery::query('User')
-            ->filterOn('UserID', $userID)
-            ->select();
+$users = MySQLQuery::query('User')->filterOn('UserID', $userID)->select();
 
 // Update a user
-MySQLQuery::query('User')
-   ->filterOn('UserID', $userID)
-   ->update(['Username' => 'a new username']);
+MySQLQuery::query('User')->filterOn('UserID', $userID)->update(['Username' => 'a new username']);
 
 // Delete a user
-MySQLQuery::query('User')
-   ->filterOn('UserID', $userID)
-   ->delete();
+MySQLQuery::query('User')->filterOn('UserID', $userID)->delete();
 ````
 Using the MySQL model.
 ````
