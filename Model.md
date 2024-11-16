@@ -37,6 +37,9 @@ $user->search($field, $value);
 // Filtering on $field = $value
 $user->get($field, $value);
 
+// Find all records.
+$user->all($filters);
+
 $user->count($countField, $filters, $groupByFields);
 $user->max($maxField, $filters, $groupByFields);
 $user->min($minField, $filters, $groupByFields);
