@@ -84,6 +84,39 @@ $options = ['return_single_record' => true];
 ````
 If the resulting set only contains one record, that record is returned instead of a list of one record.
 
+### Formatting
+The driver supports formatting records returned from a select statement.
+
+Formats are available through an enum `Projom\Storage\Query\Format`
+* `Format::ARRAY`
+<br>Returns the resulting set of records as associative arrays.
+
+* `Format::STD_CLASS`
+<br>Casts all returned records into stdClass objects.
+
+* `Format::CUSTOM_OBJECT`
+<br>Will try to instantiate all returned records into your own class type.
+
+To make `Format::CUSTOM_OBJECT` work the class needs to implement the `Projom\Storage\Query\RecordInterface`.
+The `RecordInterface` class forces the implementation of a static factory method `createFromRecord(array $record)`.
+
+The driver will check if a class name is provided, if the provided class name exists and if the provided class implements the `RecordInterface`.
+
+Example
+````
+use Projom\Storage\Query\RecordInterface;
+
+class User implements RecordInterface 
+{
+    public static function createFromRecord(array $record): object
+    {
+        return new User($record);
+    }
+}
+````
+
+The formatting is set through the [query builder](https://github.com/Klorinmannen/projom-storage/wiki/QueryBuilder#format).
+
 ### Logger
 The module has support for loggers following the PSR-3 standard.
 
