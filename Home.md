@@ -75,7 +75,7 @@ $user->delete($userID);
 // Clone that user
 $userRecordClone = $user->clone($userID);
 ````
-Usage [examples](https://github.com/Klorinmannen/projom-storage/wiki/Query#query-examples).
+Usage [examples](https://github.com/Klorinmannen/projom-storage/wiki/QueryBuilder#query-examples).
 
 ## Description 
 The projom storage module provides a sql query builder and a mysql model with a set of methods to query a database, 
