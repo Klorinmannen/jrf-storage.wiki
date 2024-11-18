@@ -6,25 +6,25 @@ When a query is built it will remain with the query builder untill one of the fo
 
 The query is executed with the connection currently active with the driver.
 
-Start query
+#### Start query
 ````
 use Projom\Storage\Query\MySQLQuery;
 
 MySQLQuery::query($table);
 ````
-Execute a select query
+#### Execute a select query
 ````
 use Projom\Storage\Query\MySQLQuery;
 
 MySQLQuery::query($table)->select();
 ````
-To change connection
+#### To change connection
 ````
 use Projom\Storage\Query\MySQLQuery;
 
 MySQLQuery::useConnection($name);
 ````
-Transactions
+#### Transactions
 ````
 use Projom\Storage\Query\MySQLQuery;
 
@@ -32,7 +32,7 @@ MySQLQuery::startTransaction();
 MySQLQuery::endTransaction();
 MySQLQuery::revertTransaction();
 ````
-Your own sql
+#### Your own sql
 ````
 use Projom\Storage\Query\MySQLQuery;
 
@@ -130,8 +130,9 @@ Used to set the charset and collation for the connection used to interact with t
 
 ## Formatting
 The driver supports formatting records returned from a select statement.
+<br>Formats are available through an enum `Projom\Storage\Query\Format`
 
-Formats are available through an enum `Projom\Storage\Query\Format`
+### Available formats
 * `Format::ARRAY`
 <br>Returns the resulting set of records as associative arrays.
 
@@ -146,7 +147,7 @@ The `RecordInterface` class forces the implementation of a static factory method
 
 The driver will check if a class name is provided, if the provided class name exists and if the provided class implements the `RecordInterface`.
 
-Example
+#### Example
 ````
 use Projom\Storage\Query\RecordInterface;
 
