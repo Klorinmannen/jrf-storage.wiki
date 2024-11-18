@@ -37,7 +37,7 @@ class User implements RecordInterface
 QueryBuilder->formatAs(Format::CUSTOM_OBJECT, User::class);
 ````
 
-#### Method signature
+Method signature
 ````
 public function formatAs(Format $format, mixed $args): QueryBuilder
 ````
@@ -49,7 +49,7 @@ Operators are available through the enum ``Projom\Storage\SQL\Util\Operator``
 
 Example use: `QueryBuilder->fetch('Name', 'John');`
 
-#### Method signature
+Method signature
 ````
 public function fetch(string $field, mixed $value, Operator $operator = Operator::EQ): null|array|object
 ````
@@ -68,7 +68,7 @@ An empty input results in `SELECT *`
 
 Example use: ``QueryBuilder->select();``
 
-#### Method signature
+Method signature
 ````
 public function select(string ...$fields): array
 public function get(string ...$fields): array // Alias method for select
@@ -81,7 +81,7 @@ Executes an update statement using joins and filters previously added to the que
 The input is a associative array with key-value pairs.
 <br>Example input: `[ 'Username' => null, 'Password' => null ]`
 
-#### Method signature
+Method signature
 ````
 public function update(array $fieldsWithValues): int
 public function modify(array $fieldsWithValues): int // Alias method for update
@@ -95,7 +95,7 @@ Executes a insert statement.
 The input array is representing the record to be inserted.
 <br>Example input: `[ 'Username' => ' john.doe@example.com', 'Firstname' => 'John', 'Lastname' => 'Doe' ]`
 
-#### Method signature
+Method signature
 ````
 public function insert(array $fieldsWithValues): int
 public function add(array $fieldsWithValues): int // Alias method for insert
@@ -107,7 +107,7 @@ Executes a single insert statement for multiple records.
 The input array is a 2-dimensional array representing a list of records to be inserted.
 <br>Example input: `[ [ 'Username' => ' john.doe@example.com', ... ], [ 'Username' => 'jane.doe@example.com', ... ], [ ... ] ]`
 
-#### Method signature
+Method signature
 ````
 public function insertMultiple(array $fieldsWithValues): int
 public function addMultiple(array $fieldsWithValues): int // Alias method for insertMultiple
@@ -119,7 +119,7 @@ Executes a delete statement using joins and filters previously added to the quer
 
 **Caution**: Make sure to add a filter before calling this method; as it will delete everything not filtered in/out.
 
-#### Method signature
+Method signature
 ````
 public function delete(): int
 public function destroy(): int // Alias method for delete
@@ -135,7 +135,7 @@ The first argument combines the queried current table and the field to join with
 The third argument can be left out to create a manual join-on-clause.
 <br>Example use: `QueryBuilder->joinOn('User.UserID = UserAccess.UserID', Join::LEFT);`
 
-#### Method signature
+Method signature
 ````
 public function joinOn(
     string $currentCollectionWithField, 
@@ -182,7 +182,7 @@ $fieldsWithValues = [ 'UserID' => [1, 2, 3], 'Name' => ['John', 'Jane'] ];
 $queryBuilder->filterOnFields($fieldsWithValues, Operator::IN);
 ````
 
-#### Method signature
+Method signature
 ````
 public function filterOnFields(
     array $fieldsWithValues,
@@ -202,7 +202,7 @@ $filterList = Filter::list($fieldsWithValues):
 $queryBuilder->filterList($filterList);
 ````
 
-#### Method signature
+Method signature
 ````
 public function filterList(array $filters, LogicalOperator $logicalOperator = LogicalOperator::AND): QueryBuilder
 ````
@@ -211,7 +211,7 @@ Set a filter on specified field and value to filter on.
 
 Example: `QueryBuilder->filterOn('Name', 'John');`
 
-#### Method signature
+Method signature
 ````
 public function filterOn(
     string $field,
@@ -230,7 +230,7 @@ $filter = Filter::in('UserID', [13, 23, 213]);
 QueryBuilder->filter($filter);
 ````
 
-#### Method signature
+Method signature
 ````
 public function filter(array $filter, LogicalOperator::AND): QueryBuilder
 ````
@@ -242,7 +242,7 @@ Example input
 * `'Name, Age'`
 * `...[ 'Name', 'Age', 'Username' ]`
 
-#### Method signature
+Method signature
 ````
 public function groupOn(string ...$fields): QueryBuilder
 ````
@@ -256,7 +256,7 @@ use Projom\Storage\SQL\Util\Sort;
 $order = ['Name' => Sort::ASC, 'Username' => Sort::DESC, 'Age' => Sort::DESC];
 $queryBuilder->orderOn($order);
 ````
-#### Method signature
+Method signature
 ````
 public function orderOn(array $sortFields): QueryBuilder
 public function sortOn(array $sortFields): QueryBuilder // Alias method for orderOn
@@ -267,7 +267,7 @@ The input must be a positive integer.
 
 Example input: `10`
 
-#### Method signature
+Method signature
 ````
 public function limit(int $limit): QueryBuilder
 ````
@@ -277,7 +277,7 @@ The input must be a positive integer.
 
 Example input: `25`
 
-#### Method signature
+Method signature
 ````
 public function offsett(int $limit): QueryBuilder
 ````
@@ -286,7 +286,6 @@ public function offsett(int $limit): QueryBuilder
 ## Common procedures
 
 Using the MySQLQuery interface.
-
 ````
 use Projom\Storage\MySQL;
 Use Projom\Storage\SQL\Util\Operator;
@@ -458,6 +457,8 @@ use Projom\Storage\SQL\Util\Join;
 
 MySQLQuery::query('User')->joinOn('User.UserID', Join::INNER, 'UserAccess.UserID');
 MySQLQuery::query('User')->joinOn('User.UserID = UserAccess.UserID', Join::INNER);
+
+MySQLQuery::query('User')->joinOn('User.UserID', Join::INNER, 'UserAccess.UserID')->select('User.UserID', 'UserAccess.Role');
 ````
 ## Aggregate functions
 ````
@@ -465,8 +466,7 @@ use Projom\Storage\DB;
 
 MySQLQuery::query('User')->select('COUNT(*)');
 MySQLQuery::query('User')->select('Username', 'MAX(UserID)');
-MySQLQuery::query('User')->select(['UserID', 'MIN(CreatedAt)']);
-
+MySQLQuery::query('User')->select('UserID', 'MIN(CreatedAt)');
 ````
 ## Fetch
 ````
