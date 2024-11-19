@@ -91,7 +91,7 @@ The module has four core concepts
 * Connections
 * Query builder
 
-The engine is responsible for the drivers, loading and using them. Before the engine can be used the engine has to be started and have at least one driver loaded. The drivers are responsible for creating and executing each query constructed by a query builder. Each driver can be configured to hold multiple connections, connecting to multiple databases. However only one connection may be active at a the time.
+The engine is responsible for the drivers, loading and using them. Before the engine can be used the engine has to be started and have at least one driver loaded. The drivers are responsible for creating and executing each query constructed by a query builder. Each driver can be configured to hold multiple connections, connecting to multiple databases. However only one connection may be active at the time.
 
 When constructing a query with the query builder, the active driver within the engine will inject itself into the query builder. The connection active with the driver at the moment of constructing will be used to execute the query.
 
