@@ -85,12 +85,15 @@ The mysql model provides an easy way to create a "repository"-like pattern
 and can easily be used together with dependency injection and is easy to mock.
 The model makes use of the sql query builder to execute quries.
 
-The module uses an engine which loads drivers, the drivers are in turn responsible for the execution of each query made.
+The module has four core concepts
+* An engine
+* Drivers
+* Connections
+* Query builder
 
-Each driver can be configured to hold multiple connections.
+The engine is responsible for the drivers, loading and using them. Before the engine can be used the engine has to be started and have at least one driver loaded. The drivers are responsible for creating and executing each query constructed by a query builder. Each driver can be configured to hold multiple connections, connecting to multiple databases. However only one connection may be active at a the time.
 
-When a query is inititated the query builder is created with the driver currently in use by the engine 
-and thus whatever connection is active with the driver at that moment.
+When constructing a query with the query builder, the active driver within the engine will inject itself into the query builder. The connection active with the driver at the moment of constructing will be used to execute the query.
 
 ## Notations
 The module uses ::create factory method on objects instead of calling new directly.
