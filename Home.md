@@ -95,6 +95,8 @@ The engine is responsible for the drivers, loading and using them. Before the en
 
 When constructing a query with the query builder, the active driver within the engine will inject itself into the query builder. The connection active with the driver at the moment of constructing will be used to execute the query.
 
+Driver dispatch calls can be made to the engine directly, however the preferred way is to use a designated query interface. Such as the MySQLQuery or MySQLModel classes.
+
 ## Notations
 The module uses ::create factory method on objects instead of calling new directly.
 
