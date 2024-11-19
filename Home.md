@@ -78,8 +78,8 @@ $userRecordClone = $user->clone($userID);
 Usage [examples](https://github.com/Klorinmannen/projom-storage/wiki/QueryBuilder#query-examples).
 
 ## Description 
-The projom storage module provides a sql query builder and a mysql model with a set of methods to query a database, 
-with the goal to provide a simple and easy-to-use interface for database interactions.
+The projom storage module provides a sql query builder and a mysql model with a set of methods to query a database.
+The goal is to provide a simple and easy-to-use interface for database interactions.
 
 The mysql model provides an easy way to create a "repository"-like pattern 
 and can easily be used together with dependency injection and is easy to mock.
