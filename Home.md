@@ -86,7 +86,7 @@ and can easily be used together with dependency injection and is easy to mock.
 The model makes use of the sql query builder to execute quries.
 
 The module has four core concepts
-* An engine
+* Engine
 * Drivers
 * Connections
 * Query builder
