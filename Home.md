@@ -106,12 +106,14 @@ The mysql driver makes use of PDO for its connections.
 ### MySQL/MariaDB
 See [issues](https://github.com/Klorinmannen/projom-storage/issues)
 
-### SQLite
+### CSV
 * To be implemented
 
 ### JSON
 * To be implemented 
 
+### Yaml
+* To be implemented 
+
 ## Need help?
-Need help? Start a discussion.<br>
-Want a change? Start a discussion.<br>
+Just ask - start a discussion?
